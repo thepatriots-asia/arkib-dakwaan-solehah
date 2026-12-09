@@ -322,9 +322,9 @@ footer{border-top:1px solid var(--rule);margin-top:40px;padding-block:22px calc(
 </svg>
 </template>
 
-<script src="config.js?v=202612091031"></script>
-<script src="data/penerbitan.js?v=202612091031"></script>
-<script src="data/arkib.js?v=202612091031"></script>
+<script src="config.js?v=202612091101"></script>
+<script src="data/penerbitan.js?v=202612091101"></script>
+<script src="data/arkib.js?v=202612091101"></script>
 <script>
 (function(){
 const A = window.ARKIB, C = window.ARKIB_CONFIG || {};
@@ -458,7 +458,7 @@ function toolsHTML(){
     <label class="fl">${L("Susun","Sort")}<select id="susun">${susun.map(([v,l]) => opt(v, l, st.susun)).join("")}</select></label>
     <label class="fl">${L("Tahun","Year")}<select id="tahun">${opt("", all_, st.tahun)}${TAHUN.map(y => opt(y, y, st.tahun)).join("")}${opt("?", L("Tarikh tak pasti","Date uncertain"), st.tahun)}</select></label>
     <label class="fl">${L("Tema","Theme")}<select id="tema">${opt("", all_, st.tema)}${Object.entries(tema()).map(([k,v]) => opt(k, v, st.tema)).join("")}</select></label>
-    <label class="fl">Status<select id="vv">${opt("", all_, st.v)}${["Salah","Tak disokong","Belum dapat disahkan","Sebahagian betul","Betul"].map(v => opt(v, vL(v), st.v)).join("")}${opt("-", L("Belum disemak","Not yet checked"), st.v)}</select></label>
+    <label class="fl">Status<select id="vv">${opt("", all_, st.v)}${["Salah","Tak disokong","Belum dapat disahkan","Sebahagian betul","Betul"].map(v => opt(v, `${vL(v)} (${all.filter(c => c.d.v === v).length})`, st.v)).join("")}${opt("-", `${L("Belum disemak","Not yet checked")} (${all.filter(c => !c.d.v).length})`, st.v)}</select></label>
     <label class="tog"><input type="checkbox" id="kl"${st.klip?" checked":""}> ${L("Ada klip","Has clip")}</label>
     <button class="reset" id="reset" type="button"${(st.q||st.tahun||st.tema||st.v||st.klip) ? "" : " hidden"}>${L("Set semula","Reset")}</button>
   </div>`;
