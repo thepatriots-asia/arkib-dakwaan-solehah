@@ -10,6 +10,7 @@ import {SceneTransition} from './components/Transition';
 import {ClosingCard, HeadlineCollage, KineticType, OpeningHook} from './components/Type';
 import {WorldMap} from './components/WorldMap';
 import {CalendarMarks, Checklist, Contrast, Cutouts, Network, PeopleCounter, SafetyTips, SplitScreen, ThreatLevel} from './components/Explain';
+import {Globe} from './three/Globe';
 import {projects} from './projects';
 import type {Project, Scene} from './schema';
 import {C} from './theme';
@@ -31,7 +32,7 @@ const renderScene = (scene: Scene, project: Project) => {
   switch (scene.type) {
     case 'hook': return <OpeningHook scene={scene} />;
     case 'headlines': return <HeadlineCollage scene={scene} />;
-    case 'map': return <WorldMap scene={scene} />;
+    case 'map': return scene.glob ? <Globe scene={scene} /> : <WorldMap scene={scene} />;
     case 'number': return <BigNumber scene={scene} />;
     case 'bars': return <BarChart scene={scene} />;
     case 'timeline': return <Timeline scene={scene} />;
@@ -74,10 +75,9 @@ export const Film: React.FC<FilmProps> = ({projectId, slots = [], cues = [], gui
       })}
       {project.scenes.map((scene, i) => {
         const label = scene.type === 'headlines' && !scene.source ? scene.items.map((x) => x.publication).join(', ') : scene.source?.label;
-        const text = label ?? project.paidLabel;
-        return text && scene.type !== 'closing' ? (
+        return label && scene.type !== 'closing' ? (
           <Sequence key={scene.id} name={`sumber: ${scene.id}`} from={slots[i]!.start} durationInFrames={slots[i]!.frames}>
-            <SourceLabel text={text} plain={!label} frames={slots[i]!.frames} />
+            <SourceLabel text={label} frames={slots[i]!.frames} />
           </Sequence>
         ) : null;
       })}

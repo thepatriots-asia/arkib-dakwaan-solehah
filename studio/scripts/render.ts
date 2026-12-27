@@ -31,12 +31,14 @@ const browserExecutable = process.env.REMOTION_BROWSER ?? null;
 if (!browserExecutable) await ensureBrowser();
 console.log('Membina projek…');
 const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), publicDir: path.join(ROOT, 'public')});
+// WebGL perisian: berfungsi tanpa GPU, termasuk di GitHub Actions.
+const chromiumOptions = {gl: 'swangle'} as const;
 const inputProps = {projectId: id, durationOverride: durasi, guides: values.panduan};
-const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable});
+const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable, chromiumOptions});
 
 if (values.bingkai) {
   await Promise.all(
-    values.bingkai.split(',').map((f) => renderStill({serveUrl, composition, inputProps, browserExecutable, frame: Math.min(Number(f), composition.durationInFrames - 1), output: path.join(out, `${id}-${f.padStart(4, '0')}.jpg`), imageFormat: 'jpeg', scale: 0.5})),
+    values.bingkai.split(',').map((f) => renderStill({serveUrl, composition, inputProps, browserExecutable, chromiumOptions, frame: Math.min(Number(f), composition.durationInFrames - 1), output: path.join(out, `${id}-${f.padStart(4, '0')}.jpg`), imageFormat: 'jpeg', scale: 0.5})),
   );
   process.exit(0);
 }
@@ -47,7 +49,7 @@ const file = path.join(out, `${name}.mp4`);
 const started = Date.now();
 let shown = -1;
 await renderMedia({
-  serveUrl, composition, inputProps, browserExecutable,
+  serveUrl, composition, inputProps, browserExecutable, chromiumOptions,
   codec: 'h264', pixelFormat: 'yuv420p', colorSpace: 'bt709',
   crf: draft ? 26 : 18, x264Preset: draft ? 'veryfast' : 'medium',
   scale: draft ? 0.5 : 1,
@@ -59,7 +61,7 @@ await renderMedia({
     if (p > shown) console.log(`Render ${(shown = p)}%`);
   },
 });
-await renderStill({serveUrl, composition, inputProps, browserExecutable, frame: Math.min(50, composition.durationInFrames - 1), output: path.join(out, `${name}-muka-depan.jpg`), imageFormat: 'jpeg', jpegQuality: 92});
+await renderStill({serveUrl, composition, inputProps, browserExecutable, chromiumOptions, frame: Math.min(50, composition.durationInFrames - 1), output: path.join(out, `${name}-muka-depan.jpg`), imageFormat: 'jpeg', jpegQuality: 92});
 
 // Sahkan fail siap, bukan sekadar percaya render berjaya.
 const input = new Input({source: new FilePathSource(file), formats: ALL_FORMATS});

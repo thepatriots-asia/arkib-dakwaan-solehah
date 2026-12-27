@@ -4,9 +4,11 @@ import type {SceneOf} from '../schema';
 import {C, CONTENT_WIDTH, F, lerp, MONTHS, ramp, SAFE, settle, smooth} from '../theme';
 import {Paper, Rich, SceneTitle, Tag, useScene} from './base';
 import {PhotoStage, usePhotoCamera} from './Photo';
+import {Contrast3D, Counter3D, Cutouts3D, Network3D, ShieldPhone, SplitObjects} from '../three/Dioramas';
+import {Globe} from '../three/Globe';
 import {WorldMap} from './WorldMap';
 
-const Title: React.FC<{text: string; color?: string; size?: number}> = ({text, color, size = 66}) => (
+export const Title: React.FC<{text: string; color?: string; size?: number}> = ({text, color, size = 66}) => (
   <SceneTitle text={text} color={color} size={size} style={{position: 'absolute', left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH}} />
 );
 const shadow = 'drop-shadow(0 14px 16px rgba(28,21,18,.3))';
@@ -46,7 +48,8 @@ const CUT: Record<'gambar' | 'video' | 'tugasan', (f: number) => ReactNode> = {
   ),
 };
 
-export const Cutouts: React.FC<{scene: SceneOf<'cutouts'>}> = ({scene}) => {
+export const Cutouts: React.FC<{scene: SceneOf<'cutouts'>}> = ({scene}) => (scene.tigaD ? <Cutouts3D scene={scene} /> : <CutoutsFlat scene={scene} />);
+const CutoutsFlat: React.FC<{scene: SceneOf<'cutouts'>}> = ({scene}) => {
   const {frame, at, say} = useScene();
   const spots = [{x: 60, y: 420, r: -6}, {x: 470, y: 660, r: 5}, {x: 80, y: 900, r: -3}];
   return (
@@ -83,15 +86,17 @@ const Building: React.FC<{x: number; y: number; w: number; p: number; hit: numbe
 /** Siluet neutral dan N bangunan yang dicapai satu demi satu. */
 export const Network: React.FC<{scene: SceneOf<'network'>}> = ({scene}) => {
   const {frame, at, say} = useScene();
-  if (!scene.map) return <NetworkDiagram scene={scene} from={0} />;
+  const Rajah = scene.tigaD ? Network3D : NetworkDiagram;
+  if (!scene.map) return <Rajah scene={scene} from={0} />;
   // Peta dahulu, kemudian rajah naik sebagai helaian kertas dalam ayat yang sama.
   const {untilCue, ...mapScene} = scene.map;
+  const Peta = scene.map.glob ? Globe : WorldMap;
   const cut = say(untilCue, at(0.45));
   const p = ramp(frame, cut, 16, smooth);
   return (
     <>
-      {p < 1 ? <WorldMap scene={{id: scene.id, type: 'map', seconds: scene.seconds, routes: [], seaLabels: [], ...mapScene}} /> : null}
-      {p > 0 ? <AbsoluteFill style={{transform: `translateY(${(1 - p) * 100}%)`, boxShadow: '0 -20px 40px rgba(0,0,0,.4)'}}><NetworkDiagram scene={scene} from={cut} /></AbsoluteFill> : null}
+      {p < 1 ? <Peta scene={{id: scene.id, type: 'map', seconds: scene.seconds, routes: [], seaLabels: [], ...mapScene}} /> : null}
+      {p > 0 ? <AbsoluteFill style={{transform: `translateY(${(1 - p) * 100}%)`, boxShadow: '0 -20px 40px rgba(0,0,0,.4)'}}><Rajah scene={scene} from={cut} /></AbsoluteFill> : null}
     </>
   );
 };
@@ -138,7 +143,8 @@ const NetworkDiagram: React.FC<{scene: SceneOf<'network'>; from: number}> = ({sc
 };
 
 /** Dua cara kerja: sasaran sedikit dan perlahan, lawan banyak dan serentak. Konsep sahaja. */
-export const Contrast: React.FC<{scene: SceneOf<'contrast'>}> = ({scene}) => {
+export const Contrast: React.FC<{scene: SceneOf<'contrast'>}> = ({scene}) => (scene.tigaD ? <Contrast3D scene={scene} /> : <ContrastFlat scene={scene} />);
+const ContrastFlat: React.FC<{scene: SceneOf<'contrast'>}> = ({scene}) => {
   const {frame, at, say} = useScene();
   const H = 400;
   return (
@@ -248,12 +254,13 @@ export const SplitScreen: React.FC<{scene: SceneOf<'split'>}> = ({scene}) => {
   const rp = ramp(frame, r, 18, settle);
   const qp = ramp(frame, q, 16, settle);
   const spin = (frame * 7) % 360;
+  const flat = !scene.tigaD;
   const label = (text: string, color: string) => <div style={{position: 'absolute', left: 0, right: 0, top: 176, textAlign: 'center', fontFamily: F.display, fontWeight: 800, fontSize: 42, lineHeight: 1.1, color, padding: '0 26px'}}>{text}</div>;
   return (
     <Paper>
       <div style={{position: 'absolute', left: 0, top: 0, width: 540, height: 1920, background: C.sea, transform: `translateX(${(1 - lp) * -100}%)`}}>
         {label(scene.left.label, C.clip)}
-        <svg width={540} height={1920} style={{position: 'absolute'}}>
+        {flat ? <><svg width={540} height={1920} style={{position: 'absolute'}}>
           <g transform="translate(290,540)" style={{filter: shadow}}>
             <rect x={-135} y={-240} width={270} height={480} rx={34} fill={C.ink} />
             <rect x={-117} y={-216} width={234} height={432} rx={18} fill={C.paper} />
@@ -264,13 +271,13 @@ export const SplitScreen: React.FC<{scene: SceneOf<'split'>}> = ({scene}) => {
             </g>
           </g>
         </svg>
-        <div style={{position: 'absolute', left: 183, width: 214, top: 552, textAlign: 'center', fontFamily: F.display, fontWeight: 600, fontSize: 29, lineHeight: 1.2, color: C.ink}}>{scene.left.screen}</div>
+        <div style={{position: 'absolute', left: 183, width: 214, top: 552, textAlign: 'center', fontFamily: F.display, fontWeight: 600, fontSize: 29, lineHeight: 1.2, color: C.ink}}>{scene.left.screen}</div></> : null}
       </div>
       <div style={{position: 'absolute', left: 540, top: 0, width: 540, height: 1920, transform: `translateX(${(1 - rp) * 100}%)`}}>
         {label(scene.right.label, C.ink)}
-        <svg width={540} height={1920} style={{position: 'absolute'}}>
+        {flat ? <svg width={540} height={1920} style={{position: 'absolute'}}>
           <Building x={225} y={530} w={330} p={rp} hit={0} />
-        </svg>
+        </svg> : null}
         {scene.right.records.map((t, i) => {
           const p = ramp(frame, r + 12 + i * 8, 14, settle);
           return (
@@ -280,6 +287,7 @@ export const SplitScreen: React.FC<{scene: SceneOf<'split'>}> = ({scene}) => {
           );
         })}
       </div>
+      {flat ? null : <SplitObjects screen={scene.left.screen} left={lp} right={rp} />}
       <div style={{position: 'absolute', left: SAFE.left - 30, top: 868, width: 1080 - 2 * (SAFE.left - 30), background: C.marun, color: C.clip, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, padding: '20px 0 26px', fontFamily: F.display, fontWeight: 800, fontSize: 50, lineHeight: 1.04, letterSpacing: '-0.02em', textAlign: 'center', opacity: ramp(frame, m, 4), transform: `scale(${lerp(1.35, 1, ramp(frame, m, 10, smooth))}) rotate(-1.5deg)`, boxShadow: '0 16px 34px rgba(28,21,18,.35)'}}>
         <span style={{width: 370}}>{scene.message[0]}</span>
         <span style={{fontSize: 130, lineHeight: 0.8, color: C.mark}}>≠</span>
@@ -390,7 +398,7 @@ export const PeopleCounter: React.FC<{scene: SceneOf<'people'>}> = ({scene}) => 
       </PhotoStage>
     );
   }
-  return <CounterArt scene={scene} />;
+  return scene.tigaD ? <Counter3D scene={scene} /> : <CounterArt scene={scene} />;
 };
 const CounterArt: React.FC<{scene: SceneOf<'people'>}> = ({scene}) => {
   const {frame, t} = useScene();
@@ -441,7 +449,7 @@ export const SafetyTips: React.FC<{scene: SceneOf<'safety'>}> = ({scene}) => {
   return (
     <Paper>
       <Title text={scene.title} />
-      <svg width={1080} height={1920} style={{position: 'absolute'}}>
+      {scene.tigaD ? <ShieldPhone /> : <svg width={1080} height={1920} style={{position: 'absolute'}}>
         <g transform={`translate(500,${585 + (1 - ramp(frame, 0, 16)) * 200})`} style={{filter: shadow}}>
           <rect x={-120} y={-205} width={240} height={410} rx={30} fill={C.ink} />
           <rect x={-104} y={-184} width={208} height={368} rx={16} fill={C.paperDeep} />
@@ -450,7 +458,7 @@ export const SafetyTips: React.FC<{scene: SceneOf<'safety'>}> = ({scene}) => {
             <path d="M-56,0 L-12,46 L66,-50" fill="none" stroke={C.clip} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} opacity={k > 0 ? 1 : 0} />
           </g>
         </g>
-      </svg>
+      </svg>}
       {scene.tips.map((tip, i) => {
         const s = say(tip.cue, at(0.18 + (0.6 * i) / scene.tips.length));
         const p = ramp(frame, s, 16, settle);

@@ -1,5 +1,6 @@
 import type {SceneOf} from '../schema';
 import {C, CONTENT_WIDTH, F, formatNumber, lerp, ramp, SAFE, settle, smooth} from '../theme';
+import {CardField} from '../three/Dioramas';
 import {Paper, Rich, SceneTitle, SHIP_PATH, useScene} from './base';
 
 /** Bar melintang dari garis dasar sifar; satu bar ditekankan, selebihnya neutral. */
@@ -79,7 +80,7 @@ export const BigNumber: React.FC<{scene: SceneOf<'number'>}> = ({scene}) => {
           <Rich text={scene.label} start={20} />
         </div>
       </div>
-      <svg width={1080} height={1920} style={{position: 'absolute'}}>
+      {kad && scene.tigaD ? <CardField count={count} cols={cols} start={s0} end={s1} /> : <svg width={1080} height={1920} style={{position: 'absolute'}}>
         {Array.from({length: count}, (_, i) => {
           const p = ramp(frame, s0 + (i / count) * (s1 - s0), 8);
           if (p <= 0) return null;
@@ -97,7 +98,7 @@ export const BigNumber: React.FC<{scene: SceneOf<'number'>}> = ({scene}) => {
           }
           return <path key={i} d={SHIP_PATH} fill={C.ink} opacity={p} transform={`translate(${x - (1 - p) * 40},${y}) scale(${(cell / 48) * 1.05})`} />;
         })}
-      </svg>
+      </svg>}
       {scene.pictogram ? (
         <div style={{position: 'absolute', left: SAFE.left, top: gridTop - 66, fontFamily: F.display, fontSize: 32, color: C.inkSoft, opacity: ramp(frame, s0, 10)}}>
           {scene.pictogram.counter ? <Counter from={0} to={count} start={s0} length={s1 - s0} /> : null} {scene.pictogram.label}

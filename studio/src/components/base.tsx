@@ -168,6 +168,7 @@ export const Tag: React.FC<{children: ReactNode; start?: number; dark?: boolean;
         boxShadow: '0 5px 14px rgba(28,21,18,.28)',
         clipPath: `inset(-20px ${(1 - p) * 100}% -20px -20px)`,
         whiteSpace: 'nowrap',
+        opacity: p > 0 ? 1 : 0,
         ...style,
       }}
     >

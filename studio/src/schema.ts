@@ -24,6 +24,9 @@ export const assetSchema = z.strictObject({
 /** Perkataan dalam narasi babak yang mencetuskan animasi, cth. "sembilan bank". */
 const cue = z.string().min(1).optional();
 
+/** `"tigaD": true` melukis babak sebagai diorama 3D. */
+const tigaD = z.boolean().default(false);
+
 export const TRANSITIONS = ['kertas', 'bunga', 'zum', 'sapu', 'potong'] as const;
 
 const base = {
@@ -108,12 +111,14 @@ const map = z.strictObject({
       }),
     )
     .default([]),
+  glob: z.boolean().default(false), // glob 3D; "routes" dan "seaLabels" hanya untuk peta rata
   seaLabels: z.array(z.strictObject({at: lonLat, label: text, start: fraction.default(0), end: fraction.default(1)})).default([]),
 });
 
 const number = z.strictObject({
   ...base,
   type: z.literal('number'),
+  tigaD,
   title: z.string().optional(),
   from: z.number().default(0),
   value: z.number(),
@@ -186,6 +191,7 @@ const kinetic = z.strictObject({
 const cutouts = z.strictObject({
   ...base,
   type: z.literal('cutouts'),
+  tigaD,
   title: z.string().optional(),
   items: z.array(z.strictObject({icon: z.enum(['gambar', 'video', 'tugasan']), label: text, cue})).min(1).max(3),
 });
@@ -193,17 +199,19 @@ const cutouts = z.strictObject({
 const network = z.strictObject({
   ...base,
   type: z.literal('network'),
+  tigaD,
   title: text,
   actor: text, // label siluet neutral
   count: z.number().int().min(2).max(12), // bangunan yang muncul satu demi satu
   countLabel: text,
   cue, // bila bangunan mula muncul
-  map: map.pick({camera: true, highlight: true, markers: true}).extend({untilCue: z.string().min(1)}).optional(), // pembuka peta sebelum rajah
+  map: map.pick({camera: true, highlight: true, markers: true, glob: true}).extend({untilCue: z.string().min(1)}).optional(), // pembuka peta sebelum rajah
 });
 
 const contrast = z.strictObject({
   ...base,
   type: z.literal('contrast'),
+  tigaD,
   title: text,
   items: z.array(z.strictObject({name: text, text, targets: z.number().int().min(1).max(60), speed: z.number().positive(), cue})).length(2),
   footnote: z.string().default('Rajah konsep. Bukan data sebenar.'),
@@ -223,6 +231,7 @@ const level = z.strictObject({
 const split = z.strictObject({
   ...base,
   type: z.literal('split'),
+  tigaD,
   left: z.strictObject({label: text, screen: text, cue}),
   right: z.strictObject({label: text, records: z.array(text).min(1).max(3), cue}),
   message: z.tuple([text, text]), // dipaparkan sebagai A ≠ B
@@ -249,6 +258,7 @@ const calendar = z.strictObject({
 const people = z.strictObject({
   ...base,
   type: z.literal('people'),
+  tigaD,
   title: text,
   sign: text, // papan tanda kaunter
   image: text.optional(), // gambar sebenar menggantikan ilustrasi
@@ -257,6 +267,7 @@ const people = z.strictObject({
 const safety = z.strictObject({
   ...base,
   type: z.literal('safety'),
+  tigaD,
   title: text,
   tips: z.array(z.strictObject({text, cue})).min(1).max(4),
 });
@@ -280,7 +291,6 @@ export const projectSchema = z.strictObject({
   subtitles: z.string().optional(), // fail .srt; menggantikan sari kata automatik
   music: z.strictObject({file: text, volume: fraction.default(0.12), credit: text, licence: text}).optional(),
   sfx: z.boolean().default(true),
-  paidLabel: z.string().optional(), // pendedahan tajaan, dipaparkan dalam babak tanpa label sumber
   assets: z.record(z.string(), assetSchema).default({}),
   scenes: z.array(sceneSchema).min(1),
 });

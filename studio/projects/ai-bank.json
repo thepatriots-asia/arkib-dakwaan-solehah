@@ -2,7 +2,6 @@
   "title": "AI dah jadi senjata penggodam. Kenapa bank seluruh dunia mula waspada?",
   "kind": "penuh",
   "durationSeconds": 100,
-  "paidLabel": "Kandungan kerjasama berbayar",
   "scenes": [
     {
       "id": "seronok",
@@ -26,7 +25,8 @@
           "label": "Assignment",
           "cue": "buat assignment"
         }
-      ]
+      ],
+      "tigaD": true
     },
     {
       "id": "hacker",
@@ -62,26 +62,26 @@
           {
             "at": 0,
             "center": [
-              105,
-              18
+              70,
+              16
             ],
-            "span": 95
+            "span": 112
           },
           {
-            "at": 0.08,
+            "at": 0.06,
             "center": [
-              105,
-              18
+              74,
+              16
             ],
-            "span": 92
+            "span": 112
           },
           {
-            "at": 0.36,
+            "at": 0.34,
             "center": [
               127.8,
-              35.4
+              36.2
             ],
-            "span": 11
+            "span": 13
           }
         ],
         "highlight": [
@@ -99,8 +99,10 @@
             "strong": true
           }
         ],
-        "untilCue": "berjaya menembusi"
-      }
+        "untilCue": "berjaya menembusi",
+        "glob": true
+      },
+      "tigaD": true
     },
     {
       "id": "data",
@@ -122,7 +124,8 @@
         "label": "Financial Times, 25 Disember 2026",
         "url": "https://www.ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b",
         "note": "Disemak melalui liputan yang memetik FT (Berita Harian, Borneo Bulletin, The Nation). FT: 'as many as nine'; serangan dilaporkan berlaku pada Oktober. Artikel asal belum dibuka."
-      }
+      },
+      "tigaD": true
     },
     {
       "id": "cara",
@@ -146,7 +149,8 @@
           "speed": 3,
           "cue": "sekarang AI"
         }
-      ]
+      ],
+      "tigaD": true
     },
     {
       "id": "ecb",
@@ -190,26 +194,42 @@
         {
           "at": 0,
           "center": [
-            54,
-            28
+            8,
+            36
           ],
-          "span": 172
+          "span": 108
         },
         {
-          "at": 0.5,
+          "at": 0.16,
           "center": [
-            55,
+            14,
+            36
+          ],
+          "span": 106
+        },
+        {
+          "at": 0.42,
+          "center": [
+            118,
+            30
+          ],
+          "span": 104
+        },
+        {
+          "at": 0.52,
+          "center": [
+            122,
             28
           ],
-          "span": 166
+          "span": 102
         },
         {
           "at": 0.8,
           "center": [
-            108.5,
-            2.5
+            109.3,
+            4.2
           ],
-          "span": 27
+          "span": 25
         }
       ],
       "highlight": [
@@ -222,8 +242,8 @@
             38.7
           ],
           "label": "Portugal",
-          "start": 0.1,
-          "end": 0.56,
+          "start": 0.06,
+          "end": 0.6,
           "side": "bawah"
         },
         {
@@ -232,8 +252,8 @@
             48.8
           ],
           "label": "Perancis",
-          "start": 0.18,
-          "end": 0.56,
+          "start": 0.11,
+          "end": 0.6,
           "side": "atas"
         },
         {
@@ -242,8 +262,8 @@
             37.5
           ],
           "label": "Korea Selatan",
-          "start": 0.26,
-          "end": 0.56,
+          "start": 0.34,
+          "end": 0.6,
           "side": "kiri"
         },
         {
@@ -253,7 +273,7 @@
           ],
           "label": "Malaysia",
           "start": 0.6,
-          "side": "bawah",
+          "side": "atas",
           "strong": true,
           "cue": "Dekat Malaysia"
         }
@@ -262,7 +282,8 @@
         "label": "Berita Harian; Cointelegraph, Disember 2026",
         "url": "https://www.bharian.com.my/dunia/eropah/2026/12/1770835/bank-terbesar-portugal-gantung-perkhidmatan-dalam-talian-akibat",
         "note": "Portugal: bank terbesar gantung perkhidmatan. Perancis: kes Crédit Mutuel Arkéa. Penanda ialah negara yang ada laporan insiden bank."
-      }
+      },
+      "glob": true
     },
     {
       "id": "tajuk",
@@ -364,7 +385,8 @@
         "label": "Bank Negara Malaysia, 20 Disember 2026",
         "url": "https://www.bnm.gov.my/news/ensuring-safe-and-reliable-access-to-financial-services/",
         "note": "Asal: 'sound and resilient'; juga 'strong capital and liquidity positions'."
-      }
+      },
+      "tigaD": true
     },
     {
       "id": "pulih",
@@ -442,7 +464,8 @@
       "narration": "Kesian jugak dekat staf Bank Islam ni. Orang lain cuti, diorang kena datang kerja untuk *bantu pelanggan*.",
       "transition": "zum",
       "title": "Orang lain cuti. *Mereka bekerja.*",
-      "sign": "KAUNTER PERTANYAAN"
+      "sign": "KAUNTER PERTANYAAN",
+      "tigaD": true
     },
     {
       "id": "jaga",
@@ -468,7 +491,8 @@
       "source": {
         "label": "NSRC 997, portal rasmi Kerajaan Malaysia",
         "url": "https://www.malaysia.gov.my/my/topics/hotline-nsrc-997"
-      }
+      },
+      "tigaD": true
     },
     {
       "id": "tutup",

@@ -21,4 +21,5 @@ Dalam sesi awan, tetapkan `REMOTION_BROWSER` kepada binari headless shell di baw
 - Narasi: Bahasa Melayu Malaysia (bukan Indonesia), ayat pendek, sekitar 2.5 perkataan sesaat. Titik perpuluhan `2.7`, ribuan `102,525`.
 - Warna dan fon dari `src/theme.ts` sahaja. Dalam carta, satu bar marun, selebihnya neutral.
 - Kandungan penting kekal dalam `SAFE`; sari kata dan label sumber mempunyai ruang sendiri di bawahnya.
+- 3D (`src/three/`, `@remotion/three`): guna `Stage`, bahan matte dan warna tema; label ialah HTML melalui `projector()`. Carta data kekal 2D supaya nilai tidak herot. Jangan lukis laluan serangan antara negara tanpa sumber.
 - Animasi mesti bergantung pada `useCurrentFrame()` sahaja; tiada animasi CSS, `Math.random()` atau `Date`.

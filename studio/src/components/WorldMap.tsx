@@ -10,7 +10,7 @@ import {asset, Paper, SceneTitle, SHIP_PATH, Tag, useScene} from './base';
 
 type LonLat = [number, number];
 let cache: Promise<{world: Feature[]; detail: Feature[]}> | null = null;
-const loadGeo = () =>
+export const loadGeo = () =>
   (cache ??= Promise.all([fetch(asset('geo/dunia-50m.json')).then((r) => r.json()), fetch(asset('geo/asia-tenggara-10m.json')).then((r) => r.json())]).then(([topo, detail]) => ({
     world: (feature(topo as Topology, (topo as Topology).objects.countries as GeometryCollection) as FeatureCollection).features,
     detail: (detail as FeatureCollection).features,
@@ -42,7 +42,7 @@ const pointAt = (r: ReturnType<typeof densify>, p: number): {pos: LonLat; index:
   return {pos: [lerp(a[0], b[0], t), lerp(a[1], b[1], t)], index: i};
 };
 
-const cameraAt = (keys: SceneOf<'map'>['camera'], t: number) => {
+export const cameraAt = (keys: SceneOf<'map'>['camera'], t: number) => {
   const last = keys[keys.length - 1]!;
   let i = keys.findIndex((k) => k.at > t);
   if (i === -1) return {center: last.center as LonLat, span: last.span * (1 - 0.05 * (t - last.at))};

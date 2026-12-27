@@ -85,11 +85,11 @@ Gambar tanpa kredit dan lesen tidak akan dirender. Untuk paralaks, tambah PNG lu
 | `safety` | Telefon, perisai dan nasihat |
 | `closing` | Sumber, kredit dan pendedahan |
 
+**Versi 3D:** tambah `"tigaD": true` pada `cutouts`, `network`, `number` (piktogram kad), `contrast`, `split`, `people` atau `safety`, dan `"glob": true` pada `map` untuk glob yang berputar dan zum.
+
 `"cue": "sembilan bank"` membuat animasi muncul tepat ketika perkataan itu disebut. Ia turut ikut rakaman suara.
 
 Sari kata dan label sumber muncul sendiri. Dalam teks, `*bintang*` menandakan perkataan yang diserlahkan.
-
-Untuk kandungan tajaan, isi `paidLabel` supaya pendedahan kelihatan dari awal.
 
 Video semasa: [`ai-bank.json`](projects/ai-bank.json) (100 saat). Contoh siap: [`demo.json`](projects/demo.json) (15 saat) dan [`selat-melaka.json`](projects/selat-melaka.json) (78 saat).
 
