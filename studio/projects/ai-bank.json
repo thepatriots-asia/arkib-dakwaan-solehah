@@ -631,7 +631,7 @@
       "messageCue": "tak ada duit",
       "statement": {
         "text": "Sistem kewangan Malaysia *kekal kukuh dan berdaya tahan.*",
-        "attribution": "Bank Negara Malaysia, 20 Disember 2026 (terjemahan kami)",
+        "attribution": "Bank Negara Malaysia, 20 Disember 2026",
         "cue": "BNM sendiri"
       },
       "source": {
@@ -866,5 +866,11 @@
       "licence": "dengan kebenaran",
       "url": "https://www.tiktok.com/@501awani/video/7723390453101366580"
     }
+  },
+  "music": {
+    "file": "muzik/ai-bank.m4a",
+    "volume": 0.17,
+    "credit": "The Patriots",
+    "licence": "gubahan asal"
   }
 }

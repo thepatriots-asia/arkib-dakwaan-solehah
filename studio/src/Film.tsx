@@ -1,4 +1,4 @@
-import {AbsoluteFill, Audio, Sequence} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, useCurrentFrame} from 'remotion';
 import type {Cue} from './captions';
 import {asset, SceneContext} from './components/base';
 import {BarChart, BigNumber} from './components/Charts';
@@ -60,6 +60,9 @@ const renderScene = (scene: Scene, project: Project) => {
 
 export const Film: React.FC<FilmProps> = ({projectId, slots = [], cues = [], guides}) => {
   const project = projects[projectId]!;
+  const frame = useCurrentFrame();
+  // 0 semasa bercakap, 1 semasa tiada narasi: muzik naik di ruang kosong.
+  const quiet = Math.min(1, Math.max(0, (Math.min(...cues.map((c) => Math.max(c.from - frame, frame - c.to)), 30) - 4) / 16));
   return (
     <AbsoluteFill style={{backgroundColor: C.ink}}>
       {project.scenes.map((scene, i) => {
@@ -92,7 +95,7 @@ export const Film: React.FC<FilmProps> = ({projectId, slots = [], cues = [], gui
           </Sequence>
         ) : null,
       )}
-      {project.music ? <Audio src={asset(project.music.file)} volume={project.music.volume} loop /> : null}
+      {project.music ? <Audio src={asset(project.music.file)} volume={Math.min(1, project.music.volume * (1 + 1.2 * quiet))} loop /> : null}
       {project.sfx
         ? slots.slice(1).map((s, i) => (
             <Sequence key={i} name="kesan bunyi" from={s.start} durationInFrames={20}>
