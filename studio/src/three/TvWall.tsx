@@ -5,7 +5,7 @@ import '@fontsource/noto-sans-kr/800.css';
 import {asset, Paper, SceneTitle, Tag, useScene} from '../components/base';
 import type {SceneOf} from '../schema';
 import {C, CONTENT_WIDTH, F, formatDate, lerp, ramp, SAFE, smooth} from '../theme';
-import {Box, Slab, Stage, useCanvasTexture, type Cam, type V3} from './Stage';
+import {Box, projector, Slab, Stage, useCanvasTexture, type Cam, type V3} from './Stage';
 
 type Item = SceneOf<'tv'>['items'][number];
 const KR = 'Noto Sans KR';
@@ -28,12 +28,12 @@ const TextScreen: React.FC<{item: Item; look: {bg: string; ink: string}}> = ({it
       c.fillText(item.publication, 80, 122);
       c.textAlign = 'right';
       c.font = `600 48px ${F.display}`;
-      c.fillText(formatDate(item.date), W - 80, 120);
+      c.fillText(formatDate(item.date ?? ''), W - 80, 120);
       c.textAlign = 'left';
       c.fillRect(80, 156, W - 160, 5);
       // Saiz terbesar yang muat.
-      const words = item.headline.split(' ');
-      const k = item.highlight ? item.headline.indexOf(item.highlight) : -1;
+      const words = (item.headline ?? '').split(' ');
+      const k = item.highlight ? (item.headline ?? '').indexOf(item.highlight) : -1;
       let size = 190;
       let lines: string[][] = [];
       for (; size > 60; size -= 6) {
@@ -67,13 +67,21 @@ const TextScreen: React.FC<{item: Item; look: {bg: string; ink: string}}> = ({it
         });
       });
     },
-    () => document.fonts.load(`800 40px "${KR}"`, item.headline),
+    () => document.fonts.load(`800 40px "${KR}"`, item.headline ?? ''),
   );
   return tex ? <meshBasicMaterial map={tex} toneMapped={false} /> : null;
 };
 
-const ClipScreen: React.FC<{src: string}> = ({src}) => {
+const SCREEN = 3.04 / 1.71;
+/** Klip memenuhi skrin TV; klip menegak dipotong pada ketinggian `focus`. */
+const ClipScreen: React.FC<{src: string; focus: number}> = ({src, focus}) => {
   const tex = useOffthreadVideoTexture({src});
+  const img = tex?.image as {width: number; height: number} | undefined;
+  if (tex && img) {
+    const r = img.width / img.height / SCREEN;
+    tex.repeat.set(Math.min(1, 1 / r), Math.min(1, r));
+    tex.offset.set((1 - tex.repeat.x) / 2, (1 - tex.repeat.y) * (1 - focus));
+  }
   return tex ? <meshBasicMaterial map={tex} toneMapped={false} /> : null;
 };
 
@@ -84,7 +92,7 @@ const Tv: React.FC<{item: Item; at: V3; turn: number; look: {bg: string; ink: st
     {[-1.2, 1.2].map((x) => <Box key={x} size={[0.3, 0.1, 0.5]} at={[x, -1.03, -0.4]} color={C.inkSoft} />)}
     <mesh position={[0, 0, 0.06]} scale={[1, Math.max(0.01, on), 1]}>
       <planeGeometry args={[3.04, 1.71]} />
-      {src ? <Sequence layout="none" from={-Math.round(item.clipFrom * 30)}><ClipScreen src={src} /></Sequence> : <TextScreen item={item} look={look} />}
+      {src ? <Sequence layout="none" from={-Math.round(item.clipFrom * 30)}><ClipScreen src={src} focus={item.clipY} /></Sequence> : <TextScreen item={item} look={look} />}
     </mesh>
   </group>
 );
@@ -112,6 +120,7 @@ export const TvWall: React.FC<{scene: SceneOf<'tv'>}> = ({scene}) => {
   const side = lerp((now % 2 ? -1 : 1) * lerp(2.2, 0.8, push), 0.4, back);
   const cam: Cam = {pos: [look[0] + side, look[1] + 0.5, look[2] + dist], look, shift: lerp(180, 25, back)};
   const item = scene.items[now]!;
+  const xy = projector(cam);
   return (
     <Paper color={C.ink}>
       <Stage cam={cam} ground={false} area={7} light={[-4, 6, 10]}>
@@ -129,6 +138,12 @@ export const TvWall: React.FC<{scene: SceneOf<'tv'>}> = ({scene}) => {
           ) : null}
         </>
       ) : null}
+      {scene.items.map((it, i) => {
+        // Kredit melekat di bawah setiap TV yang memainkan klip.
+        if (!it.clip || (back < 0.4 && i !== now)) return null;
+        const [x, y] = xy([SPOTS[i]![0] - 1.6, SPOTS[i]![1] - 0.72, SPOTS[i]![2] + 0.1]);
+        return <div key={i} style={{position: 'absolute', left: x, top: y, transform: 'translateY(-50%)'}}><Tag size={lerp(44, 30, back)} start={i ? starts[i]! : -20}>Ihsan {it.publication}</Tag></div>;
+      })}
       {back > 0 ? <SceneTitle text={scene.title} size={92} start={pull} color={C.clip} style={{position: 'absolute', left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH}} /> : null}
       {scene.items.map((it, i) => (
         <Sequence key={i} layout="none" from={starts[i]} durationInFrames={Math.round(each)}>

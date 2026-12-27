@@ -47,8 +47,9 @@ export const checkProject = async (id: string, raw: unknown, override?: number):
     if (s.type === 'kinetic' && s.attribution && !s.source) errors.push(`${at}: petikan memerlukan "source".`);
     if (s.source && !s.source.url) warnings.push(`${at}: sumber tiada pautan "url" untuk semakan.`);
     if (s.type === 'tv') s.items.forEach((h) => h.clip && !project.assets[h.clip] && errors.push(`${at}: klip "${h.clip}" tiada dalam "assets" (kredit dan kebenaran wajib).`));
+    if (s.type === 'tv') s.items.forEach((h) => !h.clip && !(h.headline && h.date) && errors.push(`${at}: "${h.place}" memerlukan klip, atau tajuk dan tarikh.`));
     if (s.type === 'headlines' || s.type === 'tv') s.items.forEach((h) => {
-      if (h.highlight && !h.headline.includes(h.highlight)) errors.push(`${at}: "highlight" mesti petikan tepat daripada tajuk "${h.headline}".`);
+      if (h.highlight && !h.headline?.includes(h.highlight)) errors.push(`${at}: "highlight" mesti petikan tepat daripada tajuk "${h.headline}".`);
     });
     for (const key of ['image', 'foreground'] as const) {
       const v = (s as Record<string, unknown>)[key];

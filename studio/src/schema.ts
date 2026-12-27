@@ -89,14 +89,15 @@ const tv = z.strictObject({
     .array(
       z.strictObject({
         place: text, // cth. "Korea Selatan"
-        headline: text, // SALIN TEPAT daripada stesen, dalam bahasa asal
+        headline: text.optional(), // SALIN TEPAT daripada stesen, dalam bahasa asal; wajib jika tiada klip
         translation: z.string().optional(),
         highlight: z.string().optional(),
         publication: text, // stesen TV
-        date: z.union([z.iso.date(), z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]),
+        date: z.union([z.iso.date(), z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]).optional(), // wajib jika tiada klip
         url: z.url(),
-        clip: text.optional(), // id video dalam "assets" (kredit dan kebenaran wajib); menggantikan kad teks
+        clip: text.optional(), // id video dalam "assets" (kredit dan kebenaran wajib); menggantikan kad teks, dengan label "Ihsan <publication>"
         clipFrom: z.number().min(0).default(0), // saat mula dalam klip
+        clipY: fraction.default(0.5), // bahagian klip menegak yang kelihatan: 0 = atas, 1 = bawah
         clipVolume: fraction.default(0.6),
       }),
     )
