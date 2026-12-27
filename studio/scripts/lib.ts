@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ALL_FORMATS, FilePathSource, Input} from 'mediabunny';
-import {plain} from '../src/captions.ts';
+import {parseRich, phraseFrame, plain} from '../src/captions.ts';
 import {projectSchema, type Project} from '../src/schema.ts';
 import {resolveSeconds, toSlots, type Slot} from '../src/timing.ts';
 
@@ -41,7 +41,7 @@ export const checkProject = async (id: string, raw: unknown, override?: number):
     if (ids.has(s.id)) errors.push(`${at}: id berulang.`);
     ids.add(s.id);
     // Fakta mesti bersumber.
-    const needs = ['map', 'number', 'bars', 'timeline', 'compare', 'photo'].includes(s.type);
+    const needs = ['map', 'number', 'bars', 'timeline', 'compare', 'photo', 'network', 'level', 'split', 'checklist', 'calendar'].includes(s.type);
     const spoken = [s.narration ?? '', ...('lines' in s ? s.lines : [])].map(plain).join(' ');
     if (!s.source && s.type !== 'closing' && s.type !== 'headlines' && (needs || /\d/.test(spoken))) errors.push(`${at}: mengandungi fakta atau angka tetapi tiada "source".`);
     if (s.type === 'kinetic' && s.attribution && !s.source) errors.push(`${at}: petikan memerlukan "source".`);
@@ -53,6 +53,14 @@ export const checkProject = async (id: string, raw: unknown, override?: number):
       const v = (s as Record<string, unknown>)[key];
       if (typeof v === 'string' && !project.assets[v]) errors.push(`${at}: aset "${v}" tiada dalam "assets" (kredit dan lesen wajib).`);
     }
+    // Setiap isyarat mesti disebut dalam narasi babak itu, jika tidak animasi terlepas masa.
+    const whole = parseRich(s.narration ?? '');
+    const seek = (v: unknown, key = ''): void => {
+      if (typeof v === 'string') {
+        if (/cue$/i.test(key) && phraseFrame([{from: 0, to: 1, words: whole}], v) === undefined) errors.push(`${at}: isyarat "${v}" tiada dalam narasi.`);
+      } else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => seek(x, k));
+    };
+    seek(s);
     if ('camera' in s && s.camera) s.camera.forEach((k, j, all) => j && k.at <= all[j - 1]!.at && errors.push(`${at}: "camera.at" mesti menaik.`));
     if (s.type === 'timeline') s.events.forEach((e, j, all) => j && e.year <= all[j - 1]!.year && errors.push(`${at}: tahun mesti menaik.`));
     if (s.type === 'map') s.routes.forEach((r) => r.end <= r.start && errors.push(`${at}: "end" laluan mesti selepas "start".`));

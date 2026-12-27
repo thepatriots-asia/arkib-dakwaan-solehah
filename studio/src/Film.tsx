@@ -9,6 +9,7 @@ import {Timeline} from './components/Timeline';
 import {SceneTransition} from './components/Transition';
 import {ClosingCard, HeadlineCollage, KineticType, OpeningHook} from './components/Type';
 import {WorldMap} from './components/WorldMap';
+import {CalendarMarks, Checklist, Contrast, Cutouts, Network, PeopleCounter, SafetyTips, SplitScreen, ThreatLevel} from './components/Explain';
 import {projects} from './projects';
 import type {Project, Scene} from './schema';
 import {C} from './theme';
@@ -38,6 +39,15 @@ const renderScene = (scene: Scene, project: Project) => {
     case 'diagram': return <ConceptDiagram scene={scene} />;
     case 'photo': return <PhotoStory scene={scene} />;
     case 'kinetic': return <KineticType scene={scene} />;
+    case 'cutouts': return <Cutouts scene={scene} />;
+    case 'network': return <Network scene={scene} />;
+    case 'contrast': return <Contrast scene={scene} />;
+    case 'level': return <ThreatLevel scene={scene} />;
+    case 'split': return <SplitScreen scene={scene} />;
+    case 'checklist': return <Checklist scene={scene} />;
+    case 'calendar': return <CalendarMarks scene={scene} />;
+    case 'people': return <PeopleCounter scene={scene} />;
+    case 'safety': return <SafetyTips scene={scene} />;
     case 'closing': {
       const c = collect(project);
       return <ClosingCard scene={scene} sources={scene.sources ?? c.sources} credits={c.credits} />;
@@ -54,7 +64,7 @@ export const Film: React.FC<FilmProps> = ({projectId, slots = [], cues = [], gui
         const next = slots[i + 1];
         return (
           <Sequence key={scene.id} name={`${scene.type}: ${scene.id}`} from={slot.start} durationInFrames={slot.frames + (next ? TRANSITION_FRAMES : 0)}>
-            <SceneContext.Provider value={{frames: slot.frames, assets: project.assets}}>
+            <SceneContext.Provider value={{frames: slot.frames, assets: project.assets, start: slot.start, cues: cues.filter((c) => c.from >= slot.start && c.from < slot.start + slot.frames)}}>
               <SceneTransition enter={slot.transition} exit={next?.transition} frames={slot.frames}>
                 {renderScene(scene, project)}
               </SceneTransition>
@@ -64,9 +74,10 @@ export const Film: React.FC<FilmProps> = ({projectId, slots = [], cues = [], gui
       })}
       {project.scenes.map((scene, i) => {
         const label = scene.type === 'headlines' && !scene.source ? scene.items.map((x) => x.publication).join(', ') : scene.source?.label;
-        return label && scene.type !== 'closing' ? (
+        const text = label ?? project.paidLabel;
+        return text && scene.type !== 'closing' ? (
           <Sequence key={scene.id} name={`sumber: ${scene.id}`} from={slots[i]!.start} durationInFrames={slots[i]!.frames}>
-            <SourceLabel text={label} frames={slots[i]!.frames} />
+            <SourceLabel text={text} plain={!label} frames={slots[i]!.frames} />
           </Sequence>
         ) : null;
       })}

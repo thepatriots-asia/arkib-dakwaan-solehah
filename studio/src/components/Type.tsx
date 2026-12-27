@@ -2,7 +2,7 @@ import {AbsoluteFill, Img} from 'remotion';
 import {parseRich} from '../captions';
 import type {SceneOf} from '../schema';
 import {C, CONTENT_WIDTH, F, formatDate, lerp, ramp, SAFE, settle, smooth} from '../theme';
-import {asset, highlightStyle, Paper, SceneTitle, tornClip, useScene} from './base';
+import {asset, highlightStyle, Paper, Rich, SceneTitle, tornClip, useScene} from './base';
 import {PhotoStage, usePhotoCamera} from './Photo';
 
 /** Saiz fon supaya baris terpanjang memenuhi lebar kandungan. */
@@ -76,7 +76,7 @@ export const KineticType: React.FC<{scene: SceneOf<'kinetic'>}> = ({scene}) => {
   return (
     <Paper color={scene.dark ? C.marunDeep : C.paper}>
       <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 60, height: SAFE.contentBottom - SAFE.top - 60, width: CONTENT_WIDTH, display: 'flex', flexDirection: 'column', justifyContent: 'center', transform: `scale(${1 + t * 0.03})`, transformOrigin: '0 50%'}}>
-        <BigLines lines={scene.lines} startAt={(i) => 3 + (i * at(0.62)) / n} max={Math.min(190, 900 / (n * 1.14))} color={color} />
+        <BigLines lines={scene.lines} startAt={(i) => 3 + (i * at(0.62)) / n} max={Math.min(260, 900 / (n * 1.14))} color={color} />
         {scene.attribution ? (
           <div style={{fontFamily: F.news, fontStyle: 'italic', fontWeight: 500, fontSize: 42, lineHeight: 1.25, color, marginTop: 44, opacity: ramp(frame, at(0.62), 14)}}>{scene.attribution}</div>
         ) : null}
@@ -87,28 +87,31 @@ export const KineticType: React.FC<{scene: SceneOf<'kinetic'>}> = ({scene}) => {
 
 /** Keratan tajuk sebenar. Susun atur kita sendiri, bukan tiruan rupa akhbar asal. */
 export const HeadlineCollage: React.FC<{scene: SceneOf<'headlines'>}> = ({scene}) => {
-  const {frame, at} = useScene();
+  const {frame, at, say} = useScene();
   const n = scene.items.length;
   const W = 850;
   const rots = [-2.2, 1.6, -1.3, 2];
   const xs = [58, 116, 66, 104];
-  const top = scene.title ? 370 : 230;
+  const top = scene.title ? 370 : 180;
   const chars = scene.items.reduce((a, it) => a + it.headline.length, 0);
-  const tight = Math.min(1, Math.sqrt(((SAFE.contentBottom - top - n * 150) * 760) / (chars * 60 * 60 * 0.62)));
+  const noteAt = say(scene.items[n - 1]!.cue, at(0.6)) + 16;
+  const summaries = scene.items.filter((it) => it.summary).length;
+  const bottom = SAFE.contentBottom - (scene.note ? 110 : 0);
+  const tight = Math.min(1, Math.sqrt(((bottom - top - n * 142 - summaries * 52) * 760) / (chars * 60 * 60 * 0.62)));
   const size = (h: string) => (h.length > 70 ? 56 : h.length > 40 ? 62 : 76) * tight;
   return (
     <Paper color={C.marunDeep}>
       {scene.title ? <SceneTitle text={scene.title} color={C.clip} size={62} style={{position: 'absolute', left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH}} /> : null}
-      <div style={{position: 'absolute', left: 0, right: 0, top, height: SAFE.contentBottom - top, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top, height: bottom - top, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6}}>
         {scene.items.map((it, i) => {
-          const s = at((i * 0.62) / n) + 2;
+          const s = say(it.cue, at((i * 0.62) / n) + 2);
           const p = ramp(frame, s, 17, settle);
           const drift = (frame - s) * 0.12 * (i % 2 ? -1 : 1);
           const hl = ramp(frame, s + 14, 18, smooth);
           const k = it.highlight ? it.headline.indexOf(it.highlight) : -1;
           return (
             <div key={i} style={{marginLeft: xs[i], width: W, opacity: ramp(frame, s, 4), filter: `drop-shadow(0 ${lerp(50, 14, p)}px ${lerp(40, 14, p)}px rgba(0,0,0,.45))`, transform: `translate(${drift + (1 - p) * (i % 2 ? 420 : -420)}px,${(1 - p) * 260}px) rotate(${lerp(rots[i]! * 5, rots[i]!, p)}deg) scale(${lerp(1.25, 1, p)})`}}>
-              <div style={{position: 'relative', overflow: 'hidden', background: C.clip, clipPath: tornClip(`${scene.id}${i}`), padding: '32px 48px 40px'}}>
+              <div style={{position: 'relative', overflow: 'hidden', background: C.clip, clipPath: tornClip(`${scene.id}${i}`), padding: n > 3 ? '24px 48px 28px' : '32px 48px 40px'}}>
                 <Img src={asset('tekstur/kertas.jpg')} style={{position: 'absolute', left: 0, top: 0, width: W, height: 1500, mixBlendMode: 'multiply'}} />
                 <div style={{position: 'relative', display: 'flex', justifyContent: 'space-between', fontFamily: F.display, fontSize: 29, color: C.inkSoft, borderBottom: `3px solid ${C.ink}`, paddingBottom: 12, marginBottom: 18}}>
                   <b style={{color: C.ink, fontWeight: 800}}>{it.publication}</b>
@@ -125,11 +128,17 @@ export const HeadlineCollage: React.FC<{scene: SceneOf<'headlines'>}> = ({scene}
                     it.headline
                   )}
                 </div>
+                {it.summary ? <div style={{position: 'relative', fontFamily: F.display, fontWeight: 600, fontSize: 30, lineHeight: 1.2, color: C.marun, marginTop: 12}}>{it.summary}</div> : null}
               </div>
             </div>
           );
         })}
       </div>
+      {scene.note ? (
+        <div style={{position: 'absolute', left: SAFE.left, width: CONTENT_WIDTH, top: SAFE.contentBottom - 74, textAlign: 'center', fontFamily: F.display, fontWeight: 800, fontSize: 38, lineHeight: 1.15, color: C.clip, opacity: ramp(frame, noteAt, 12)}}>
+          <Rich text={scene.note} start={noteAt + 8} strongColor={C.ink} />
+        </div>
+      ) : null}
     </Paper>
   );
 };
@@ -147,7 +156,7 @@ export const ClosingCard: React.FC<{scene: SceneOf<'closing'>; sources: string[]
   return (
     <Paper>
       <AbsoluteFill style={{left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH, height: (scene.narration ? SAFE.contentBottom + 30 : 1500) - SAFE.top, display: 'flex', flexDirection: 'column'}}>
-        <SceneTitle text={scene.title} size={104} start={-4} />
+        <SceneTitle text={scene.title} size={scene.title.length > 40 ? 72 : 104} start={-4} />
         <div style={{height: 5, background: C.ink, width: CONTENT_WIDTH * ramp(frame, at(0.12), 20, smooth), margin: '44px 0 34px'}} />
         <div style={row(0)}>
           <div style={head}>Sumber</div>

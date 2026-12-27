@@ -1,24 +1,29 @@
 import {createContext, useContext, type CSSProperties, type ReactNode} from 'react';
 import {AbsoluteFill, Img, random, staticFile, useCurrentFrame} from 'remotion';
 import type {Project} from '../schema';
-import {parseRich} from '../captions';
+import {parseRich, phraseFrame, type Cue} from '../captions';
 import {C, F, ramp, settle, smooth} from '../theme';
 
 export const asset = (file: string) => staticFile(`assets/${file}`);
 
-type SceneInfo = {frames: number; assets: Project['assets']};
+type SceneInfo = {frames: number; assets: Project['assets']; start?: number; cues?: Cue[]};
 export const SceneContext = createContext<SceneInfo>({frames: 1, assets: {}});
 
 /** Bingkai babak semasa + pembantu masa. `at(0.3)` = bingkai pada 30% babak. */
 export const useScene = () => {
   const frame = useCurrentFrame();
-  const {frames, assets} = useContext(SceneContext);
+  const {frames, assets, start = 0, cues = []} = useContext(SceneContext);
+  /** Bingkai apabila frasa narasi disebut; `fallback` jika tiada isyarat. */
+  const say = (phrase: string | undefined, fallback: number) => {
+    const f = phrase ? phraseFrame(cues, phrase) : undefined;
+    return f === undefined ? fallback : Math.max(0, f - start - 3);
+  };
   const image = (id: string) => {
     const a = assets[id];
     if (!a) throw new Error(`Aset "${id}" tiada dalam "assets" projek.`);
     return asset(a.file);
   };
-  return {frame, frames, t: Math.min(1, frame / frames), at: (f: number) => Math.round(f * frames), image};
+  return {frame, frames, t: Math.min(1, frame / frames), at: (f: number) => Math.round(f * frames), image, say};
 };
 
 /** Permukaan kertas. Warna boleh berubah tetapi serat kertas sentiasa ada. */

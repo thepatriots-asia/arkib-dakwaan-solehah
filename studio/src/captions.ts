@@ -40,12 +40,19 @@ export const chunkWords = (words: Word[], max = 52): Word[][] => {
     const parts = Math.ceil(len(p) / max);
     const goal = len(p) / parts;
     let cur: Word[] = [];
+    // Frasa yang ditekankan tidak dipecahkan antara dua sari kata.
+    const units: Word[][] = [];
     for (const w of p) {
-      if (cur.length && len(cur) + 1 + w.text.length > max) {
+      const u = units[units.length - 1];
+      if (u?.[0]!.strong && w.strong && len(u) + 1 + w.text.length <= max) u.push(w);
+      else units.push([w]);
+    }
+    for (const u of units) {
+      if (cur.length && len(cur) + 1 + len(u) > max) {
         out.push(cur);
         cur = [];
       }
-      cur.push(w);
+      cur.push(...u);
       if (parts > 1 && len(cur) >= goal) {
         out.push(cur);
         cur = [];
@@ -74,3 +81,21 @@ export const cuesFromNarration = (scenes: {narration?: string}[], slots: Slot[],
       return {from, to: j === chunks.length - 1 ? Math.min(slot.start + slot.frames, end + 12) : end, words};
     });
   });
+
+const norm = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** Bingkai (mutlak) apabila `phrase` mula disebut; undefined jika tiada dalam sari kata. */
+export const phraseFrame = (cues: Cue[], phrase: string): number | undefined => {
+  const spoken = cues.flatMap((c) => {
+    const total = c.words.reduce((n, w) => n + w.text.length + 1, 0);
+    let acc = 0;
+    return c.words.map((w) => {
+      const frame = Math.round(c.from + (acc / total) * (c.to - c.from));
+      acc += w.text.length + 1;
+      return {key: norm(w.text), frame};
+    });
+  });
+  const wanted = phrase.split(/\s+/).map(norm).filter(Boolean);
+  const i = spoken.findIndex((_, k) => wanted.every((w, j) => spoken[k + j]?.key === w));
+  return i < 0 ? undefined : spoken[i]!.frame;
+};

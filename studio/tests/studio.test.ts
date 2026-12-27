@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {chunkWords, cuesFromNarration, parseRich} from '../src/captions.ts';
+import {chunkWords, cuesFromNarration, parseRich, phraseFrame} from '../src/captions.ts';
 import {resolveSeconds, toSlots} from '../src/timing.ts';
 import {checkProject, loadAndCheck, projectIds} from '../scripts/lib.ts';
 
@@ -49,6 +49,18 @@ test('sari kata tidak bertindih dan kekal dalam babak', () => {
     if (i) assert.ok(c.from >= cues[i - 1]!.to);
   });
   assert.ok(cues.at(-1)!.to <= 300);
+});
+
+test('isyarat animasi mengikut perkataan, termasuk apabila rakaman lebih panjang', () => {
+  const scenes = [{narration: 'Maklumat peribadi sekitar *68,000 individu* berjaya diakses.'}];
+  const quick = phraseFrame(cuesFromNarration(scenes, toSlots([4], [{}])), '68,000')!;
+  const slow = phraseFrame(cuesFromNarration(scenes, toSlots([9], [{}]), [{lead: 0.25, seconds: 8}]), '68,000')!;
+  assert.ok(quick > 30 && quick < 70, String(quick));
+  assert.ok(slow > quick * 1.8, String(slow));
+  assert.equal(phraseFrame(cuesFromNarration(scenes, toSlots([4], [{}])), 'tiada'), undefined);
+});
+test('isyarat yang tidak disebut ditolak', async () => {
+  assert.match(await check({id: 'a', type: 'cutouts', seconds: 3, narration: 'Buat gambar', items: [{icon: 'video', label: 'V', cue: 'buat video'}]}), /tiada dalam narasi/);
 });
 
 const closing = {id: 'z', type: 'closing', seconds: 3, title: 'Tamat', handle: 'X', disclosure: 'Y'};

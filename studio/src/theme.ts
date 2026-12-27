@@ -39,8 +39,8 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const formatNumber = (n: number, decimals = 0) =>
   n.toLocaleString('en-MY', {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
 
-const MONTHS = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+export const MONTHS = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
 export const formatDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
-  return `${d} ${MONTHS[m! - 1]} ${y}`;
+  return [d, MONTHS[m! - 1], y].filter(Boolean).join(' ');
 };

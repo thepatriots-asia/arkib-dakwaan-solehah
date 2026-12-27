@@ -37,13 +37,13 @@ export const Subtitles: React.FC<{cues: Cue[]}> = ({cues}) => {
   );
 };
 
-export const SourceLabel: React.FC<{text: string; frames: number}> = ({text, frames}) => {
+export const SourceLabel: React.FC<{text: string; frames: number; plain?: boolean}> = ({text, frames, plain}) => {
   const frame = useCurrentFrame();
   const o = Math.min(ramp(frame, 8, 10), 1 - ramp(frame, frames - 6, 6));
   return (
     <div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, top: SAFE.sourceY, textAlign: 'center', opacity: o}}>
       <span style={{display: 'inline-block', fontFamily: F.display, fontSize: 25, lineHeight: 1.25, color: C.ink, background: C.paper, padding: '5px 14px 7px'}}>
-        <b style={{fontWeight: 800}}>Sumber:</b> {text}
+        {plain ? <b style={{fontWeight: 800}}>{text}</b> : <><b style={{fontWeight: 800}}>Sumber:</b> {text}</>}
       </span>
     </div>
   );

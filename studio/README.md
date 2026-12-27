@@ -74,11 +74,24 @@ Gambar tanpa kredit dan lesen tidak akan dirender. Untuk paralaks, tambah PNG lu
 | `diagram` | `corong` (laluan sempit) atau `rantai` (sebab → akibat) |
 | `photo` | Gambar dengan zum, bulatan dan anak panah |
 | `kinetic` | Teks bergerak, petikan |
+| `cutouts` | Potongan kertas: gambar, video, tugasan |
+| `network` | Seorang pelaku dan banyak sasaran, boleh bermula dengan peta |
+| `contrast` | Perlahan lawan pantas (rajah konsep) |
+| `level` | Papan tahap yang bertukar, dengan kad kenyataan |
+| `split` | Skrin belah dengan mesej A ≠ B |
+| `checklist` | Senarai status, termasuk yang belum selesai |
+| `calendar` | Tarikh yang ditanda pada kalendar |
+| `people` | Kaunter dan pelanggan, atau gambar sebenar |
+| `safety` | Telefon, perisai dan nasihat |
 | `closing` | Sumber, kredit dan pendedahan |
+
+`"cue": "sembilan bank"` membuat animasi muncul tepat ketika perkataan itu disebut. Ia turut ikut rakaman suara.
 
 Sari kata dan label sumber muncul sendiri. Dalam teks, `*bintang*` menandakan perkataan yang diserlahkan.
 
-Contoh siap: [`demo.json`](projects/demo.json) (15 saat) dan [`selat-melaka.json`](projects/selat-melaka.json) (78 saat).
+Untuk kandungan tajaan, isi `paidLabel` supaya pendedahan kelihatan dari awal.
+
+Video semasa: [`ai-bank.json`](projects/ai-bank.json) (100 saat). Contoh siap: [`demo.json`](projects/demo.json) (15 saat) dan [`selat-melaka.json`](projects/selat-melaka.json) (78 saat).
 
 ## Peraturan editorial
 

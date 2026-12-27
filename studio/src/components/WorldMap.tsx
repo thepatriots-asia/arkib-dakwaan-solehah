@@ -56,7 +56,7 @@ const cameraAt = (keys: SceneOf<'map'>['camera'], t: number) => {
 };
 
 export const WorldMap: React.FC<{scene: SceneOf<'map'>}> = ({scene}) => {
-  const {frame, t, at} = useScene();
+  const {frame, t, at, say} = useScene();
   const [geo, setGeo] = useState<Awaited<ReturnType<typeof loadGeo>> | null>(null);
   const [handle] = useState(() => delayRender('Memuatkan data peta'));
   useEffect(() => {
@@ -78,7 +78,9 @@ export const WorldMap: React.FC<{scene: SceneOf<'map'>}> = ({scene}) => {
   const path = geoPath(projection);
   const xy = (p: LonLat) => projection(p) ?? [-999, -999];
   // butiran 10m masuk apabila zum dekat
-  const detail = cam.span <= 38 ? 1 : cam.span >= 60 ? 0 : (60 - cam.span) / 22;
+  // Data 10m hanya meliputi Asia Tenggara; di tempat lain kekalkan peta dunia.
+  const inDetail = cam.center[0] > 97 && cam.center[0] < 116 && cam.center[1] > -5 && cam.center[1] < 11;
+  const detail = !inDetail ? 0 : cam.span <= 38 ? 1 : cam.span >= 60 ? 0 : (60 - cam.span) / 22;
   const hi = new Set(scene.highlight);
   const land = (fs: Feature[]) => {
     const rest: Feature[] = [];
@@ -138,7 +140,7 @@ export const WorldMap: React.FC<{scene: SceneOf<'map'>}> = ({scene}) => {
               );
             })}
             {scene.markers.map((m, i) => {
-              const s = at(m.start);
+              const s = say(m.cue, at(m.start));
               if (frame < s || frame > at(m.end)) return null;
               const [x, y] = xy(m.at as LonLat);
               const drop = ramp(frame, s, 12);
@@ -173,7 +175,7 @@ export const WorldMap: React.FC<{scene: SceneOf<'map'>}> = ({scene}) => {
             );
           })}
           {scene.markers.map((m, i) => {
-            const s = at(m.start);
+            const s = say(m.cue, at(m.start));
             if (frame < s || frame > at(m.end)) return null;
             const [x, y] = xy(m.at as LonLat);
             const tf = {kanan: 'translate(30px,-50%)', kiri: 'translate(calc(-100% - 30px),-50%)', atas: 'translate(-50%,calc(-100% - 28px))', bawah: 'translate(-50%,28px)'}[m.side];

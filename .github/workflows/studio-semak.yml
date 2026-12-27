@@ -1,6 +1,7 @@
 name: Studio - Semakan automatik
 
-# Setiap perubahan pada studio diuji dengan render demo sebenar (draf).
+# Setiap perubahan pada studio diuji dengan render sebenar:
+# demo (draf) dan video semasa (kualiti penuh, MP4 sedia dimuat turun).
 on:
   push:
     paths:
@@ -15,8 +16,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  demo:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {projek: demo, kualiti: draf}
+          - {projek: ai-bank, kualiti: penuh}
     uses: ./.github/workflows/studio-render.yml
     with:
-      projek: demo
-      kualiti: draf
+      projek: ${{ matrix.projek }}
+      kualiti: ${{ matrix.kualiti }}

@@ -6,7 +6,7 @@ on:
       projek:
         description: 'Nama projek (fail dalam studio/projects, tanpa .json)'
         required: true
-        default: demo
+        default: ai-bank
         type: string
       kualiti:
         description: 'draf = cepat, 540x960. penuh = 1080x1920'

@@ -21,6 +21,9 @@ export const assetSchema = z.strictObject({
   url: z.url().optional(),
 });
 
+/** Perkataan dalam narasi babak yang mencetuskan animasi, cth. "sembilan bank". */
+const cue = z.string().min(1).optional();
+
 export const TRANSITIONS = ['kertas', 'bunga', 'zum', 'sapu', 'potong'] as const;
 
 const base = {
@@ -63,13 +66,16 @@ const headlines = z.strictObject({
       z.strictObject({
         headline: text, // SALIN TEPAT daripada penerbitan
         publication: text,
-        date: z.iso.date(),
+        date: z.union([z.iso.date(), z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]), // YYYY-MM jika hari tidak dapat disahkan
         url: z.url(), // wajib: tiada pautan, tiada tajuk
         highlight: z.string().optional(), // potongan tepat daripada headline
+        summary: z.string().optional(), // ringkasan kami, dipaparkan berasingan daripada tajuk
+        cue,
       }),
     )
     .min(1)
     .max(4),
+  note: z.string().optional(), // penjelasan penting di bawah keratan
 });
 
 const map = z.strictObject({
@@ -97,6 +103,7 @@ const map = z.strictObject({
         start: fraction,
         end: fraction.default(1),
         side: z.enum(['kiri', 'kanan', 'atas', 'bawah']).default('kanan'),
+        cue,
         strong: z.boolean().default(false),
       }),
     )
@@ -114,8 +121,9 @@ const number = z.strictObject({
   prefix: z.string().default(''),
   suffix: z.string().default(''),
   label: text,
-  pictogram: z.strictObject({count: z.number().int().min(1).max(400), label: text}).optional(),
+  pictogram: z.strictObject({count: z.number().int().min(1).max(400), label: text, shape: z.enum(['kapal', 'kad']).default('kapal'), counter: z.boolean().default(true)}).optional(),
   takeaway: z.string().optional(),
+  cue, // bila nombor mula bergerak
 });
 
 const bars = z.strictObject({
@@ -124,7 +132,8 @@ const bars = z.strictObject({
   title: text,
   unit: text,
   decimals: z.number().int().min(0).max(3).default(1),
-  items: z.array(z.strictObject({name: text, value: z.number().min(0), highlight: z.boolean().default(false), note: z.string().optional()})).min(2).max(7),
+  items: z.array(z.strictObject({name: text, value: z.number().min(0), highlight: z.boolean().default(false), note: z.string().optional(), cue})).min(2).max(7),
+  stamp: z.strictObject({text, cue}).optional(), // kesimpulan besar di bawah carta
 });
 
 const timeline = z.strictObject({
@@ -174,6 +183,84 @@ const kinetic = z.strictObject({
   dark: z.boolean().default(false),
 });
 
+const cutouts = z.strictObject({
+  ...base,
+  type: z.literal('cutouts'),
+  title: z.string().optional(),
+  items: z.array(z.strictObject({icon: z.enum(['gambar', 'video', 'tugasan']), label: text, cue})).min(1).max(3),
+});
+
+const network = z.strictObject({
+  ...base,
+  type: z.literal('network'),
+  title: text,
+  actor: text, // label siluet neutral
+  count: z.number().int().min(2).max(12), // bangunan yang muncul satu demi satu
+  countLabel: text,
+  cue, // bila bangunan mula muncul
+  map: map.pick({camera: true, highlight: true, markers: true}).extend({untilCue: z.string().min(1)}).optional(), // pembuka peta sebelum rajah
+});
+
+const contrast = z.strictObject({
+  ...base,
+  type: z.literal('contrast'),
+  title: text,
+  items: z.array(z.strictObject({name: text, text, targets: z.number().int().min(1).max(60), speed: z.number().positive(), cue})).length(2),
+  footnote: z.string().default('Rajah konsep. Bukan data sebenar.'),
+});
+
+const level = z.strictObject({
+  ...base,
+  type: z.literal('level'),
+  title: text,
+  from: text,
+  to: text,
+  date: text,
+  cue,
+  card: z.strictObject({heading: text, text, cue}).optional(),
+});
+
+const split = z.strictObject({
+  ...base,
+  type: z.literal('split'),
+  left: z.strictObject({label: text, screen: text, cue}),
+  right: z.strictObject({label: text, records: z.array(text).min(1).max(3), cue}),
+  message: z.tuple([text, text]), // dipaparkan sebagai A ≠ B
+  messageCue: cue,
+  statement: z.strictObject({text, attribution: text, cue}).optional(),
+});
+
+const checklist = z.strictObject({
+  ...base,
+  type: z.literal('checklist'),
+  title: text,
+  items: z.array(z.strictObject({text, date: z.string().optional(), done: z.boolean()})).min(1).max(6),
+  asOf: text,
+});
+
+const calendar = z.strictObject({
+  ...base,
+  type: z.literal('calendar'),
+  title: text,
+  month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  marks: z.array(z.strictObject({from: z.number().int().min(1).max(31), to: z.number().int().min(1).max(31), label: text, cue})).min(1).max(4),
+});
+
+const people = z.strictObject({
+  ...base,
+  type: z.literal('people'),
+  title: text,
+  sign: text, // papan tanda kaunter
+  image: text.optional(), // gambar sebenar menggantikan ilustrasi
+});
+
+const safety = z.strictObject({
+  ...base,
+  type: z.literal('safety'),
+  title: text,
+  tips: z.array(z.strictObject({text, cue})).min(1).max(4),
+});
+
 const closing = z.strictObject({
   ...base,
   type: z.literal('closing'),
@@ -183,7 +270,7 @@ const closing = z.strictObject({
   sources: z.array(text).max(8).optional(), // kosong = dikumpul automatik
 });
 
-export const sceneSchema = z.discriminatedUnion('type', [hook, headlines, map, number, bars, timeline, compare, diagram, photo, kinetic, closing]);
+export const sceneSchema = z.discriminatedUnion('type', [hook, headlines, map, number, bars, timeline, compare, diagram, photo, kinetic, cutouts, network, contrast, level, split, checklist, calendar, people, safety, closing]);
 
 export const projectSchema = z.strictObject({
   title: text,
@@ -193,6 +280,7 @@ export const projectSchema = z.strictObject({
   subtitles: z.string().optional(), // fail .srt; menggantikan sari kata automatik
   music: z.strictObject({file: text, volume: fraction.default(0.12), credit: text, licence: text}).optional(),
   sfx: z.boolean().default(true),
+  paidLabel: z.string().optional(), // pendedahan tajaan, dipaparkan dalam babak tanpa label sumber
   assets: z.record(z.string(), assetSchema).default({}),
   scenes: z.array(sceneSchema).min(1),
 });
