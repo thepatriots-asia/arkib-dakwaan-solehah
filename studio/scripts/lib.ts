@@ -72,7 +72,7 @@ export const checkProject = async (id: string, raw: unknown, override?: number):
     if (project.voiceover && s.voice) errors.push(`${at}: guna "voiceover" ATAU "voice" setiap babak, bukan kedua-duanya.`);
   });
   const last = project.scenes[project.scenes.length - 1]!;
-  if (last.type !== 'closing') errors.push('Babak terakhir mesti jenis "closing" (sumber dan pendedahan).');
+  if (last.type !== 'closing') warnings.push('Tiada kad penutup: letak sumber dan pendedahan tajaan dalam kapsyen.');
 
   let slots: Slot[] | undefined;
   try {

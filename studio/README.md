@@ -84,7 +84,7 @@ Gambar tanpa kredit dan lesen tidak akan dirender. Untuk paralaks, tambah PNG lu
 | `people` | Kaunter dan pelanggan, atau gambar sebenar |
 | `safety` | Telefon, perisai dan nasihat |
 | `tv` | Pembuka: tiga TV 3D dengan tajuk stesen sebenar, atau klip berita yang ada kebenaran (`clip`, `clipFrom`) |
-| `closing` | Sumber, kredit dan pendedahan |
+| `closing` | Sumber, kredit dan pendedahan (pilihan) |
 
 **Versi 3D:** tambah `"tigaD": true` pada `cutouts`, `network`, `number` (piktogram kad), `contrast`, `split`, `people` atau `safety`, dan `"glob": true` pada `map` untuk glob yang berputar dan zum.
 
@@ -102,7 +102,6 @@ Render akan **gagal** jika:
 - tajuk berita tiada penerbitan, tarikh dan pautan
 - gambar tiada kredit dan lesen
 - video penuh di luar 60–120 saat
-- tiada kad penutup
 
 Sistem hanya memeriksa bahawa sumber *disertakan*. **Manusia masih perlu buka pautan dan sahkan fakta sebelum terbit.**
 

@@ -1,7 +1,7 @@
 {
   "title": "AI dah jadi senjata penggodam. Kenapa bank seluruh dunia mula waspada?",
   "kind": "penuh",
-  "durationSeconds": 100,
+  "durationSeconds": 96.1,
   "scenes": [
     {
       "id": "tv",
@@ -529,23 +529,6 @@
         "url": "https://www.malaysia.gov.my/my/topics/hotline-nsrc-997"
       },
       "tigaD": true
-    },
-    {
-      "id": "tutup",
-      "type": "closing",
-      "seconds": 4.5,
-      "transition": "bunga",
-      "title": "KANDUNGAN KERJASAMA BERBAYAR BERKAITAN BANK ISLAM.",
-      "handle": "The Patriots",
-      "disclosure": "Ilustrasi dan animasi dihasilkan dengan kod. Tiada imej janaan AI. Siluet tidak menggambarkan individu sebenar.",
-      "sources": [
-        "Financial Times, 25 Disember 2026",
-        "European Central Bank, 21 Disember 2026",
-        "Bank Negara Malaysia, 20 Disember 2026",
-        "Majlis Keselamatan Negara, 19 Disember 2026",
-        "Bank Islam, RTM, KBS, Astro Awani, France 24, Berita Harian, Cointelegraph",
-        "Lowyat.NET, The Star, Harian Metro, SoyaCincau"
-      ]
     }
   ],
   "assets": {
