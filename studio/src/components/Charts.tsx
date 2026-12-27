@@ -1,6 +1,6 @@
 import type {SceneOf} from '../schema';
 import {C, CONTENT_WIDTH, F, formatNumber, lerp, ramp, SAFE, settle, smooth} from '../theme';
-import {CardField} from '../three/Dioramas';
+import {CardField, ChartBank} from '../three/Dioramas';
 import {Paper, Rich, SceneTitle, SHIP_PATH, useScene} from './base';
 
 /** Bar melintang dari garis dasar sifar; satu bar ditekankan, selebihnya neutral. */
@@ -40,6 +40,7 @@ export const BarChart: React.FC<{scene: SceneOf<'bars'>}> = ({scene}) => {
           </div>
         );
       })}
+      {scene.tigaD && frame < stamp ? <ChartBank leave={stamp - 12} /> : null}
       {scene.stamp && frame >= stamp ? (
         <div style={{position: 'absolute', left: SAFE.left, top: top + row * n + 30, width: CONTENT_WIDTH, transform: `scale(${lerp(1.7, 1, ramp(frame, stamp, 9, smooth))}) rotate(-3deg)`, opacity: ramp(frame, stamp, 4), textAlign: 'center'}}>
           <span style={{display: 'inline-block', background: C.marun, color: C.clip, fontFamily: F.display, fontWeight: 800, fontSize: Math.min(170, (CONTENT_WIDTH - 60) / (scene.stamp.text.length * 0.6)), lineHeight: 1, letterSpacing: '-0.035em', padding: '26px 36px 36px', whiteSpace: 'nowrap'}}>{scene.stamp.text}</span>

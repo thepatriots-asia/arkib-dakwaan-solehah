@@ -55,6 +55,11 @@ export const checkProject = async (id: string, raw: unknown, override?: number):
       const v = (s as Record<string, unknown>)[key];
       if (typeof v === 'string' && !project.assets[v]) errors.push(`${at}: aset "${v}" tiada dalam "assets" (kredit dan lesen wajib).`);
     }
+    if (s.captions) {
+      if (!s.voice) errors.push(`${at}: "captions" memerlukan "voice".`);
+      if (s.captions.map((c) => c.text).join(' ') !== s.narration) errors.push(`${at}: "captions" tidak sama dengan "narration".`);
+      s.captions.forEach((c, j, all) => (c.to <= c.from || (j && c.from < all[j - 1]!.to - 0.001)) && errors.push(`${at}: masa sari kata ${j + 1} bertindih atau terbalik.`));
+    }
     // Setiap isyarat mesti disebut dalam narasi babak itu, jika tidak animasi terlepas masa.
     const whole = parseRich(s.narration ?? '');
     const seek = (v: unknown, key = ''): void => {

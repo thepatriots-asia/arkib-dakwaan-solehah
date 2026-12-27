@@ -33,6 +33,8 @@ const base = {
   id: text,
   seconds: z.number().min(1.5).max(40),
   narration: z.string().optional(),
+  /** Sari kata bermasa (saat dari mula "voice"). Mesti sama dengan "narration". */
+  captions: z.array(z.strictObject({from: z.number().min(0), to: z.number().positive(), text})).min(1).optional(),
   voice: z.string().optional(), // rakaman untuk babak ini sahaja, relatif kepada public/assets/
   source: sourceSchema.optional(),
   transition: z.enum(TRANSITIONS).optional(), // cara babak ini MASUK
@@ -157,6 +159,7 @@ const number = z.strictObject({
 const bars = z.strictObject({
   ...base,
   type: z.literal('bars'),
+  tigaD, // bank 3D di bawah carta sehingga "stamp" muncul
   title: text,
   unit: text,
   decimals: z.number().int().min(0).max(3).default(1),

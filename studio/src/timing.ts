@@ -6,8 +6,8 @@ export const HEIGHT = 1920;
 export const TRANSITION_FRAMES = 16;
 export const MIN_SECONDS = 60;
 export const MAX_SECONDS = 120;
-export const VOICE_LEAD = 0.25; // senyap sebelum suara babak
-const VOICE_TAIL = 0.45;
+export const VOICE_LEAD = 0.2; // senyap sebelum suara babak
+const VOICE_TAIL = 0.2;
 const MIN_SCENE = 1.5;
 
 export type Slot = {start: number; frames: number; transition: TransitionKind};

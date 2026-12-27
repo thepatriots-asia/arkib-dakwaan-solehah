@@ -38,6 +38,7 @@ Panjang babak dan sari kata akan ikut rakaman. Rakaman tidak dipotong.
 | Satu fail setiap babak | `"voice": "suara/hook.m4a"` dalam babak |
 | Satu fail penuh | `"voiceover": "suara/penuh.m4a"` di atas |
 | Sari kata tepat (SRT, cth. dari CapCut) | `"subtitles": "suara/penuh.srt"` di atas |
+| Sari kata bermasa setiap babak | `"captions": [{"from": 0, "to": 1.8, "text": "..."}]` bersama `voice`; gabungan teksnya mesti sama dengan `narration` |
 
 Format: M4A, MP3, WAV, OGG. Dengan satu fail penuh, masa babak ialah anggaran, jadi sertakan SRT atau laraskan `seconds`.
 

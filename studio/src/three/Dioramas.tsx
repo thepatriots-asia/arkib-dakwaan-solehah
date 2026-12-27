@@ -406,3 +406,18 @@ export const Cutouts3D: React.FC<{scene: SceneOf<'cutouts'>}> = ({scene}) => {
     </Paper>
   );
 };
+
+/** Bank berputar di bawah carta; mengecil hilang sebelum kesimpulan tiba. */
+export const ChartBank: React.FC<{leave: number}> = ({leave}) => {
+  const frame = useCurrentFrame();
+  const p = land(ramp(frame, 8, 26, (n) => n));
+  const out = ramp(frame, leave, 12, (n) => n * n);
+  const cam: Cam = {pos: [0, 4.5, 15], look: [0, 1, 0], shift: -110};
+  return (
+    <Stage cam={cam} area={5}>
+      <group scale={[1 - out * 0.99, Math.max(0.01, p * (1 - out)), 1 - out * 0.99]} position={[-0.25, 0, 0]}>
+        <Bank scale={0.7} turn={-0.6 + frame * 0.006} color={C.sea} trim={C.clip} />
+      </group>
+    </Stage>
+  );
+};

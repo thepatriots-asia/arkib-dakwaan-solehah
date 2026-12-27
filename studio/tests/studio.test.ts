@@ -19,7 +19,7 @@ test('tempoh di luar julat ditolak', () => {
 test('suara babak tidak dipotong walaupun tempoh dipendekkan', () => {
   const r = resolveSeconds({kind: 'penuh', scenes}, {sceneVoice: [undefined, 35, undefined]}, 60);
   near(sum(r), 60);
-  assert.ok(r[1]! >= 35.7 - 0.01);
+  assert.ok(r[1]! >= 35.4 - 0.01);
   assert.throws(() => resolveSeconds({kind: 'penuh', scenes}, {sceneVoice: [30, 30, 30]}, 60), /perlukan/);
 });
 test('video mengikut satu rakaman penuh', () => {
@@ -83,4 +83,10 @@ test('klip TV tanpa rekod kredit dan kebenaran ditolak', async () => {
   const raw = JSON.parse(JSON.stringify((await loadAndCheck('ai-bank')).project));
   raw.scenes[0].items[0].clip = 'klip-tiada';
   assert.match((await checkProject('x', raw)).errors.join(), /klip-tiada/);
+});
+
+test('sari kata bermasa mengikut rakaman babak', () => {
+  const captions = [{from: 0, to: 1, text: 'Satu dua'}, {from: 1.5, to: 3, text: 'tiga.'}];
+  const cues = cuesFromNarration([{narration: 'Satu dua tiga.', captions}], toSlots([4], [{}]), [{lead: 0.2, seconds: 3}]);
+  assert.deepEqual(cues.map((c) => [c.from, c.to]), [[6, 36], [51, 96]]);
 });
