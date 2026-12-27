@@ -18,6 +18,7 @@
     "@fontsource/bricolage-grotesque": "6.0.0",
     "@fontsource/kalam": "6.0.0",
     "@fontsource/newsreader": "6.0.0",
+    "@fontsource/noto-sans-kr": "6.0.0",
     "@react-three/fiber": "9.8.2",
     "@remotion/bundler": "4.0.551",
     "@remotion/captions": "4.0.551",

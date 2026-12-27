@@ -11,6 +11,7 @@ import {ClosingCard, HeadlineCollage, KineticType, OpeningHook} from './componen
 import {WorldMap} from './components/WorldMap';
 import {CalendarMarks, Checklist, Contrast, Cutouts, Network, PeopleCounter, SafetyTips, SplitScreen, ThreatLevel} from './components/Explain';
 import {Globe} from './three/Globe';
+import {TvWall} from './three/TvWall';
 import {projects} from './projects';
 import type {Project, Scene} from './schema';
 import {C} from './theme';
@@ -20,7 +21,7 @@ export type FilmProps = {projectId: string; durationOverride?: number; guides?: 
 
 const collect = (project: Project) => {
   const sources = [
-    ...new Set(project.scenes.flatMap((s) => [...(s.source ? [s.source.label] : []), ...(s.type === 'headlines' ? [s.items.map((i) => i.publication).join(', ')] : [])])),
+    ...new Set(project.scenes.flatMap((s) => [...(s.source ? [s.source.label] : []), ...(s.type === 'headlines' || s.type === 'tv' ? [s.items.map((i) => i.publication).join(', ')] : [])])),
   ];
   const credits = Object.values(project.assets).map((a) => `${a.credit} (${a.licence})`);
   if (project.scenes.some((s) => s.type === 'map')) credits.push('Natural Earth (domain awam)');
@@ -31,6 +32,7 @@ const collect = (project: Project) => {
 const renderScene = (scene: Scene, project: Project) => {
   switch (scene.type) {
     case 'hook': return <OpeningHook scene={scene} />;
+    case 'tv': return <TvWall scene={scene} />;
     case 'headlines': return <HeadlineCollage scene={scene} />;
     case 'map': return scene.glob ? <Globe scene={scene} /> : <WorldMap scene={scene} />;
     case 'number': return <BigNumber scene={scene} />;
@@ -74,7 +76,7 @@ export const Film: React.FC<FilmProps> = ({projectId, slots = [], cues = [], gui
         );
       })}
       {project.scenes.map((scene, i) => {
-        const label = scene.type === 'headlines' && !scene.source ? scene.items.map((x) => x.publication).join(', ') : scene.source?.label;
+        const label = (scene.type === 'headlines' || scene.type === 'tv') && !scene.source ? scene.items.map((x) => x.publication).join(', ') : scene.source?.label;
         return label && scene.type !== 'closing' ? (
           <Sequence key={scene.id} name={`sumber: ${scene.id}`} from={slots[i]!.start} durationInFrames={slots[i]!.frames}>
             <SourceLabel text={label} frames={slots[i]!.frames} />

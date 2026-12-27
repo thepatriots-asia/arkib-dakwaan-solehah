@@ -43,10 +43,11 @@ export const checkProject = async (id: string, raw: unknown, override?: number):
     // Fakta mesti bersumber.
     const needs = ['map', 'number', 'bars', 'timeline', 'compare', 'photo', 'network', 'level', 'split', 'checklist', 'calendar'].includes(s.type);
     const spoken = [s.narration ?? '', ...('lines' in s ? s.lines : [])].map(plain).join(' ');
-    if (!s.source && s.type !== 'closing' && s.type !== 'headlines' && (needs || /\d/.test(spoken))) errors.push(`${at}: mengandungi fakta atau angka tetapi tiada "source".`);
+    if (!s.source && s.type !== 'closing' && s.type !== 'headlines' && s.type !== 'tv' && (needs || /\d/.test(spoken))) errors.push(`${at}: mengandungi fakta atau angka tetapi tiada "source".`);
     if (s.type === 'kinetic' && s.attribution && !s.source) errors.push(`${at}: petikan memerlukan "source".`);
     if (s.source && !s.source.url) warnings.push(`${at}: sumber tiada pautan "url" untuk semakan.`);
-    if (s.type === 'headlines') s.items.forEach((h) => {
+    if (s.type === 'tv') s.items.forEach((h) => h.clip && !project.assets[h.clip] && errors.push(`${at}: klip "${h.clip}" tiada dalam "assets" (kredit dan kebenaran wajib).`));
+    if (s.type === 'headlines' || s.type === 'tv') s.items.forEach((h) => {
       if (h.highlight && !h.headline.includes(h.highlight)) errors.push(`${at}: "highlight" mesti petikan tepat daripada tajuk "${h.headline}".`);
     });
     for (const key of ['image', 'foreground'] as const) {

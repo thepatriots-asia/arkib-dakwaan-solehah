@@ -83,6 +83,7 @@ Gambar tanpa kredit dan lesen tidak akan dirender. Untuk paralaks, tambah PNG lu
 | `calendar` | Tarikh yang ditanda pada kalendar |
 | `people` | Kaunter dan pelanggan, atau gambar sebenar |
 | `safety` | Telefon, perisai dan nasihat |
+| `tv` | Pembuka: tiga TV 3D dengan tajuk stesen sebenar, atau klip berita yang ada kebenaran (`clip`, `clipFrom`) |
 | `closing` | Sumber, kredit dan pendedahan |
 
 **Versi 3D:** tambah `"tigaD": true` pada `cutouts`, `network`, `number` (piktogram kad), `contrast`, `split`, `people` atau `safety`, dan `"glob": true` pada `map` untuk glob yang berputar dan zum.

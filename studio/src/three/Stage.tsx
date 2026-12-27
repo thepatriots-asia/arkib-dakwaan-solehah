@@ -97,13 +97,14 @@ export const Slab: React.FC<{size: V3; r: number; at?: V3; rot?: V3; color: stri
 );
 
 /** Tekstur kanvas yang dilukis selepas fon tersedia. `key` menentukan bila perlu dilukis semula. */
-export const useCanvasTexture = (key: string, w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => {
+export const useCanvasTexture = (key: string, w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, prep?: () => Promise<unknown>) => {
   const [tex, setTex] = useState<THREE.CanvasTexture | null>(null);
   const [handle] = useState(() => delayRender(`Tekstur ${key}`));
   useEffect(() => {
     let live = true;
     let made: THREE.CanvasTexture | undefined;
     fontsReady
+      .then(prep)
       .then(() => {
         if (!live) return;
         const el = document.createElement('canvas');

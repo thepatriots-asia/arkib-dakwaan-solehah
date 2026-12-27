@@ -4,6 +4,39 @@
   "durationSeconds": 100,
   "scenes": [
     {
+      "id": "tv",
+      "type": "tv",
+      "seconds": 5.2,
+      "title": "Kenapa bank seluruh dunia *mula waspada?*",
+      "items": [
+        {
+          "place": "Korea Selatan",
+          "headline": "빈틈 노린 금융권 AI 해킹 비상‥\"AI로 방어\"",
+          "translation": "Terjemahan: “Darurat penggodaman AI sasar kelemahan sektor kewangan. Bertahan dengan AI”",
+          "highlight": "금융권 AI 해킹",
+          "publication": "MBC",
+          "date": "2026-10",
+          "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/6855752_37012.html"
+        },
+        {
+          "place": "Malaysia",
+          "headline": "Ancaman siber negara naik ke tahap Waspada mulai 24 Disember - MKN",
+          "highlight": "tahap Waspada",
+          "publication": "RTM",
+          "date": "2026-12",
+          "url": "https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/ancaman-siber-negara-naik-ke-tahap-waspada-mulai-24-disember-mkn/"
+        },
+        {
+          "place": "Dunia",
+          "headline": "South Korea warns of possible AI use in banking hacks",
+          "highlight": "banking hacks",
+          "publication": "France 24",
+          "date": "2026-10-06",
+          "url": "https://www.france24.com/en/live-news/20261006-south-korea-warns-of-possible-ai-use-in-banking-hacks"
+        }
+      ]
+    },
+    {
       "id": "seronok",
       "type": "cutouts",
       "seconds": 5.1,
@@ -26,7 +59,8 @@
           "cue": "buat assignment"
         }
       ],
-      "tigaD": true
+      "tigaD": true,
+      "transition": "kertas"
     },
     {
       "id": "hacker",
@@ -507,7 +541,7 @@
         "European Central Bank, 21 Disember 2026",
         "Bank Negara Malaysia, 20 Disember 2026",
         "Majlis Keselamatan Negara, 19 Disember 2026",
-        "Bank Islam, RTM, Berita Harian, Cointelegraph",
+        "Bank Islam, RTM, MBC, France 24, Berita Harian, Cointelegraph",
         "Lowyat.NET, The Star, Harian Metro, SoyaCincau"
       ]
     }

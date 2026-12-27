@@ -81,6 +81,28 @@ const headlines = z.strictObject({
   note: z.string().optional(), // penjelasan penting di bawah keratan
 });
 
+const tv = z.strictObject({
+  ...base,
+  type: z.literal('tv'),
+  title: text, // soalan selepas kamera undur
+  items: z
+    .array(
+      z.strictObject({
+        place: text, // cth. "Korea Selatan"
+        headline: text, // SALIN TEPAT daripada stesen, dalam bahasa asal
+        translation: z.string().optional(),
+        highlight: z.string().optional(),
+        publication: text, // stesen TV
+        date: z.union([z.iso.date(), z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)]),
+        url: z.url(),
+        clip: text.optional(), // id video dalam "assets" (kredit dan kebenaran wajib); menggantikan kad teks
+        clipFrom: z.number().min(0).default(0), // saat mula dalam klip
+        clipVolume: fraction.default(0.6),
+      }),
+    )
+    .length(3),
+});
+
 const map = z.strictObject({
   ...base,
   type: z.literal('map'),
@@ -281,7 +303,7 @@ const closing = z.strictObject({
   sources: z.array(text).max(8).optional(), // kosong = dikumpul automatik
 });
 
-export const sceneSchema = z.discriminatedUnion('type', [hook, headlines, map, number, bars, timeline, compare, diagram, photo, kinetic, cutouts, network, contrast, level, split, checklist, calendar, people, safety, closing]);
+export const sceneSchema = z.discriminatedUnion('type', [hook, tv, headlines, map, number, bars, timeline, compare, diagram, photo, kinetic, cutouts, network, contrast, level, split, checklist, calendar, people, safety, closing]);
 
 export const projectSchema = z.strictObject({
   title: text,

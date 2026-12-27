@@ -79,3 +79,8 @@ test('imej tanpa lesen atau fail hilang ditolak', async () => {
 test('semua projek dalam repo sah', async () => {
   for (const id of projectIds()) assert.deepEqual((await loadAndCheck(id)).errors, [], id);
 });
+test('klip TV tanpa rekod kredit dan kebenaran ditolak', async () => {
+  const raw = JSON.parse(JSON.stringify((await loadAndCheck('ai-bank')).project));
+  raw.scenes[0].items[0].clip = 'klip-tiada';
+  assert.match((await checkProject('x', raw)).errors.join(), /klip-tiada/);
+});
