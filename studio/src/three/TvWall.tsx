@@ -128,7 +128,7 @@ export const TvWall: React.FC<{scene: SceneOf<'tv'>}> = ({scene}) => {
           <Tv key={i} item={it} at={SPOTS[i]!} turn={i % 2 ? -0.1 : 0.1} look={LOOK[i % 3]!} on={i ? ramp(frame, starts[i]! - 3, 5) : 1} src={it.clip ? image(it.clip) : undefined} />
         ))}
       </Stage>
-      {back < 0.4 ? (
+      {back < 0.05 ? (
         <>
           <div key={now} style={{position: 'absolute', left: SAFE.left, top: 215, fontFamily: F.display, fontWeight: 800, fontSize: 112, lineHeight: 1, letterSpacing: '-0.04em', color: C.ink, background: C.mark, padding: '6px 28px 20px', transform: `scale(${lerp(1.25, 1, now ? ramp(frame, starts[now]!, 7) : 1)})`, transformOrigin: '0 50%'}}>{item.place}</div>
           {item.translation ? (
@@ -141,10 +141,10 @@ export const TvWall: React.FC<{scene: SceneOf<'tv'>}> = ({scene}) => {
       {scene.items.map((it, i) => {
         // Kredit melekat di bawah setiap TV yang memainkan klip.
         if (!it.clip || (back < 0.4 && i !== now)) return null;
-        const [x, y] = xy([SPOTS[i]![0] - 1.6, SPOTS[i]![1] - 0.72, SPOTS[i]![2] + 0.1]);
+        const [x, y] = xy([SPOTS[i]![0] - 1.6, SPOTS[i]![1] - 0.98, SPOTS[i]![2] + 0.1]);
         return <div key={i} style={{position: 'absolute', left: x, top: y, transform: 'translateY(-50%)'}}><Tag size={lerp(44, 30, back)} start={i ? starts[i]! : -20}>Ihsan {it.publication}</Tag></div>;
       })}
-      {back > 0 ? <SceneTitle text={scene.title} size={92} start={pull} color={C.clip} style={{position: 'absolute', left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH}} /> : null}
+      {back > 0 ? <SceneTitle text={scene.title} size={92} start={pull + 2} color={C.clip} style={{position: 'absolute', left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH}} /> : null}
       {scene.items.map((it, i) => (
         <Sequence key={i} layout="none" from={starts[i]} durationInFrames={Math.round(each)}>
           <Audio src={asset('sfx/ketuk.wav')} volume={0.4} />

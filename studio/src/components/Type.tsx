@@ -164,7 +164,7 @@ export const ClosingCard: React.FC<{scene: SceneOf<'closing'>; sources: string[]
         </div>
         {credits.length ? (
           <div style={{...row(1), marginTop: 26}}>
-            <div style={head}>Imej dan data peta</div>
+            <div style={head}>Imej, klip dan data peta</div>
             <div style={body}>{credits.map((s) => <div key={s}>{s}</div>)}</div>
           </div>
         ) : null}
