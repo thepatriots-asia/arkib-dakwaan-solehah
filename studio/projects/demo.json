@@ -1,0 +1,292 @@
+{
+  "title": "Demo: Selat Melaka",
+  "kind": "demo",
+  "assets": {
+    "selat": {
+      "file": "gambar/selat-sentinel2-2025-12-05.jpg",
+      "credit": "Mengandungi data Copernicus Sentinel-2 (2025), diubah suai",
+      "licence": "lesen terbuka Copernicus",
+      "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "seconds": 2.8,
+      "image": "selat",
+      "camera": [
+        {
+          "at": 0,
+          "x": 0.66,
+          "y": 0.33,
+          "zoom": 2.3
+        },
+        {
+          "at": 1,
+          "x": 0.6,
+          "y": 0.36,
+          "zoom": 1.25
+        }
+      ],
+      "kicker": "Setiap titik putih dan merah ini ialah kapal.",
+      "lines": [
+        "Selat ini",
+        "hanya *2.7 km*",
+        "di titik",
+        "paling sempit."
+      ],
+      "narration": "Di titik paling sempit, selat ini hanya *2.7 kilometer*.",
+      "source": {
+        "label": "EIA (1.7 batu di Terusan Phillip)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452"
+      }
+    },
+    {
+      "id": "peta",
+      "type": "map",
+      "seconds": 4,
+      "transition": "zum",
+      "camera": [
+        {
+          "at": 0,
+          "center": [
+            84,
+            12
+          ],
+          "span": 78
+        },
+        {
+          "at": 0.42,
+          "center": [
+            92,
+            9
+          ],
+          "span": 64
+        },
+        {
+          "at": 0.86,
+          "center": [
+            102.3,
+            2.3
+          ],
+          "span": 11
+        }
+      ],
+      "highlight": [
+        "458"
+      ],
+      "routes": [
+        {
+          "points": [
+            [
+              50.3,
+              27.2
+            ],
+            [
+              54.5,
+              25.9
+            ],
+            [
+              56.6,
+              26.4
+            ],
+            [
+              59.5,
+              24.2
+            ],
+            [
+              66,
+              16
+            ],
+            [
+              75,
+              8
+            ],
+            [
+              80.8,
+              5.4
+            ],
+            [
+              90,
+              5.9
+            ],
+            [
+              95.2,
+              6.0
+            ],
+            [
+              98.2,
+              4.9
+            ],
+            [
+              100.2,
+              3.4
+            ],
+            [
+              101.6,
+              2.35
+            ],
+            [
+              102.9,
+              1.6
+            ],
+            [
+              103.55,
+              1.16
+            ],
+            [
+              104.1,
+              1.22
+            ],
+            [
+              104.7,
+              1.55
+            ],
+            [
+              106,
+              4
+            ],
+            [
+              110,
+              9.5
+            ],
+            [
+              114.5,
+              16
+            ],
+            [
+              118.6,
+              21.5
+            ],
+            [
+              120.3,
+              25.5
+            ],
+            [
+              122.8,
+              30.3
+            ]
+          ],
+          "start": 0.02,
+          "end": 0.52,
+          "label": "Kapal tangki dari Teluk Parsi",
+          "ships": 44
+        }
+      ],
+      "markers": [
+        {
+          "at": [
+            100.45,
+            3.25
+          ],
+          "label": "Selat Melaka",
+          "start": 0.68,
+          "side": "kiri",
+          "strong": true
+        },
+        {
+          "at": [
+            103.7,
+            1.13
+          ],
+          "label": "2.7 km",
+          "start": 0.8,
+          "side": "bawah"
+        }
+      ],
+      "seaLabels": [
+        {
+          "at": [
+            84,
+            -3
+          ],
+          "label": "Lautan Hindi",
+          "start": 0.05,
+          "end": 0.5
+        }
+      ],
+      "narration": "Tapi hampir sepertiga minyak yang bergerak melalui laut, *lalu di sini*.",
+      "source": {
+        "label": "EIA, World Oil Transit Chokepoints (separuh pertama 2025)",
+        "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+      }
+    },
+    {
+      "id": "bar",
+      "type": "bars",
+      "seconds": 3.2,
+      "transition": "kertas",
+      "title": "Lebih banyak minyak daripada *Hormuz*",
+      "unit": "Juta tong minyak sehari",
+      "items": [
+        {
+          "name": "Selat Melaka",
+          "value": 23.2,
+          "highlight": true
+        },
+        {
+          "name": "Selat Hormuz",
+          "value": 20.9
+        },
+        {
+          "name": "Tanjung Harapan",
+          "value": 9.1,
+          "note": "(laluan pilihan)"
+        },
+        {
+          "name": "Terusan Suez + SUMED",
+          "value": 4.9
+        },
+        {
+          "name": "Selat Bab el-Mandeb",
+          "value": 4.2
+        }
+      ],
+      "narration": "*23.2 juta tong* sehari. Lebih tinggi daripada Selat Hormuz.",
+      "source": {
+        "label": "EIA, World Oil Transit Chokepoints (separuh pertama 2025)",
+        "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+      }
+    },
+    {
+      "id": "tajuk",
+      "type": "headlines",
+      "seconds": 2.4,
+      "transition": "sapu",
+      "items": [
+        {
+          "headline": "Strait of Melaka handles nearly a third of global oil flows, remains top chokepoint",
+          "publication": "Malay Mail",
+          "date": "2026-04-06",
+          "url": "https://www.malaymail.com/news/malaysia/2026/04/06/strait-of-melaka-handles-nearly-a-third-of-global-oil-flows-remains-top-chokepoint/215235",
+          "highlight": "nearly a third of global oil flows"
+        },
+        {
+          "headline": "Hormuz crisis throws spotlight on the Malacca Strait",
+          "publication": "The Jakarta Post",
+          "date": "2026-04-24",
+          "url": "https://www.thejakartapost.com/world/2026/04/24/hormuz-crisis-throws-spotlight-on-the-malacca-strait",
+          "highlight": "the Malacca Strait"
+        },
+        {
+          "headline": "Selat sempit, urat nadi ekonomi",
+          "publication": "Berita Harian",
+          "date": "2026-08-03",
+          "url": "https://www.bharian.com.my/amp/hujung-minggu/santai/2026/08/1597086/selat-sempit-urat-nadi-ekonomi",
+          "highlight": "urat nadi ekonomi"
+        }
+      ],
+      "narration": "Sebab itu dunia memerhatikan selat kita."
+    },
+    {
+      "id": "tutup",
+      "type": "closing",
+      "seconds": 2.6,
+      "transition": "bunga",
+      "title": "Selat kecil. *Taruhan besar.*",
+      "handle": "The Patriots",
+      "disclosure": "Rajah dan animasi dihasilkan dengan kod. Tiada imej janaan AI. Nombor dan tajuk dipetik daripada sumber yang dinyatakan."
+    }
+  ]
+}

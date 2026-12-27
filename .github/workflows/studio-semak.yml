@@ -1,0 +1,22 @@
+name: Studio - Semakan automatik
+
+# Setiap perubahan pada studio diuji dengan render demo sebenar (draf).
+on:
+  push:
+    paths:
+      - 'studio/**'
+      - '.github/workflows/studio-*.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-semak-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    uses: ./.github/workflows/studio-render.yml
+    with:
+      projek: demo
+      kualiti: draf
