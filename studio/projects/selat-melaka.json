@@ -1,0 +1,469 @@
+{
+  "title": "Contoh penuh: Kenapa dunia perlukan Selat Melaka",
+  "kind": "penuh",
+  "durationSeconds": 78,
+  "assets": {
+    "selat": {
+      "file": "gambar/selat-sentinel2-2025-12-05.jpg",
+      "credit": "Mengandungi data Copernicus Sentinel-2 (2025), diubah suai",
+      "licence": "lesen terbuka Copernicus",
+      "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "seconds": 4,
+      "image": "selat",
+      "camera": [
+        {
+          "at": 0,
+          "x": 0.66,
+          "y": 0.33,
+          "zoom": 2.3
+        },
+        {
+          "at": 1,
+          "x": 0.6,
+          "y": 0.36,
+          "zoom": 1.25
+        }
+      ],
+      "kicker": "Setiap titik putih dan merah ini ialah kapal.",
+      "lines": [
+        "Selat ini",
+        "hanya *2.7 km*",
+        "di titik",
+        "paling sempit."
+      ],
+      "narration": "Di titik paling sempit, selat ini hanya *2.7 kilometer*. Tapi dunia bergantung padanya.",
+      "source": {
+        "label": "EIA (1.7 batu di Terusan Phillip)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452"
+      }
+    },
+    {
+      "id": "gambar",
+      "type": "photo",
+      "seconds": 7,
+      "transition": "zum",
+      "image": "selat",
+      "camera": [
+        {
+          "at": 0,
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1
+        },
+        {
+          "at": 0.2,
+          "x": 0.5,
+          "y": 0.45,
+          "zoom": 1.05
+        },
+        {
+          "at": 0.5,
+          "x": 0.775,
+          "y": 0.37,
+          "zoom": 2.1
+        }
+      ],
+      "annotations": [
+        {
+          "x": 0.65,
+          "y": 0.363,
+          "text": "Kapal",
+          "start": 0.5,
+          "radius": 85,
+          "labelDx": 60,
+          "labelDy": -290
+        },
+        {
+          "x": 0.903,
+          "y": 0.34,
+          "text": "Jejak ombak di belakang kapal",
+          "start": 0.66,
+          "radius": 75,
+          "labelDx": -190,
+          "labelDy": 340
+        }
+      ],
+      "narration": "Ini imej satelit sebenar. Setiap titik kecil ialah *kapal*, beratur masuk dan keluar dari Selat Melaka.",
+      "source": {
+        "label": "Copernicus Sentinel-2, 5 Disember 2025",
+        "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+      }
+    },
+    {
+      "id": "peta",
+      "type": "map",
+      "seconds": 9,
+      "transition": "sapu",
+      "camera": [
+        {
+          "at": 0,
+          "center": [
+            84,
+            12
+          ],
+          "span": 78
+        },
+        {
+          "at": 0.42,
+          "center": [
+            92,
+            9
+          ],
+          "span": 64
+        },
+        {
+          "at": 0.86,
+          "center": [
+            102.3,
+            2.3
+          ],
+          "span": 11
+        }
+      ],
+      "highlight": [
+        "458"
+      ],
+      "routes": [
+        {
+          "points": [
+            [
+              50.3,
+              27.2
+            ],
+            [
+              54.5,
+              25.9
+            ],
+            [
+              56.6,
+              26.4
+            ],
+            [
+              59.5,
+              24.2
+            ],
+            [
+              66,
+              16
+            ],
+            [
+              75,
+              8
+            ],
+            [
+              80.8,
+              5.4
+            ],
+            [
+              90,
+              5.9
+            ],
+            [
+              95.2,
+              6.0
+            ],
+            [
+              98.2,
+              4.9
+            ],
+            [
+              100.2,
+              3.4
+            ],
+            [
+              101.6,
+              2.35
+            ],
+            [
+              102.9,
+              1.6
+            ],
+            [
+              103.55,
+              1.16
+            ],
+            [
+              104.1,
+              1.22
+            ],
+            [
+              104.7,
+              1.55
+            ],
+            [
+              106,
+              4
+            ],
+            [
+              110,
+              9.5
+            ],
+            [
+              114.5,
+              16
+            ],
+            [
+              118.6,
+              21.5
+            ],
+            [
+              120.3,
+              25.5
+            ],
+            [
+              122.8,
+              30.3
+            ]
+          ],
+          "start": 0.02,
+          "end": 0.52,
+          "label": "Kapal tangki dari Teluk Parsi",
+          "ships": 44
+        }
+      ],
+      "markers": [
+        {
+          "at": [
+            100.45,
+            3.25
+          ],
+          "label": "Selat Melaka",
+          "start": 0.68,
+          "side": "kiri",
+          "strong": true
+        },
+        {
+          "at": [
+            103.7,
+            1.13
+          ],
+          "label": "2.7 km",
+          "start": 0.8,
+          "side": "bawah"
+        }
+      ],
+      "seaLabels": [
+        {
+          "at": [
+            84,
+            -3
+          ],
+          "label": "Lautan Hindi",
+          "start": 0.05,
+          "end": 0.5
+        }
+      ],
+      "narration": "Dari Teluk Parsi, kapal tangki merentas Lautan Hindi, kemudian melalui Selat Melaka untuk sampai ke *Asia Timur*.",
+      "source": {
+        "label": "EIA, World Oil Transit Chokepoints (separuh pertama 2025)",
+        "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+      },
+      "title": "Dari Teluk Parsi ke *Asia Timur*"
+    },
+    {
+      "id": "bar",
+      "type": "bars",
+      "seconds": 8,
+      "transition": "kertas",
+      "title": "Lebih banyak minyak daripada *Hormuz*",
+      "unit": "Juta tong minyak sehari",
+      "items": [
+        {
+          "name": "Selat Melaka",
+          "value": 23.2,
+          "highlight": true
+        },
+        {
+          "name": "Selat Hormuz",
+          "value": 20.9
+        },
+        {
+          "name": "Tanjung Harapan",
+          "value": 9.1,
+          "note": "(laluan pilihan)"
+        },
+        {
+          "name": "Terusan Suez + SUMED",
+          "value": 4.9
+        },
+        {
+          "name": "Selat Bab el-Mandeb",
+          "value": 4.2
+        }
+      ],
+      "narration": "Pada separuh pertama 2025, *23.2 juta tong* minyak melaluinya setiap hari. Lebih tinggi daripada Selat Hormuz.",
+      "source": {
+        "label": "EIA, World Oil Transit Chokepoints (separuh pertama 2025)",
+        "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints"
+      }
+    },
+    {
+      "id": "lebar",
+      "type": "compare",
+      "seconds": 8,
+      "transition": "zum",
+      "title": "Lebih sempit, tapi bawa *lebih banyak*",
+      "unit": "km",
+      "decimals": 1,
+      "items": [
+        {
+          "name": "Selat Hormuz",
+          "value": 33.8,
+          "stat": "20.9 juta tong sehari"
+        },
+        {
+          "name": "Selat Melaka",
+          "value": 2.7,
+          "stat": "*23.2 juta tong* sehari"
+        }
+      ],
+      "narration": "Hormuz selebar 33.8 kilometer di titik paling sempit. Selat Melaka? Hanya *2.7 kilometer*.",
+      "source": {
+        "label": "EIA (21 batu dan 1.7 batu, ditukar ke km)",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=32452",
+        "note": "Hormuz 21 batu: https://www.eia.gov/todayinenergy/detail.php?id=4430"
+      }
+    },
+    {
+      "id": "kapal",
+      "type": "number",
+      "seconds": 8,
+      "transition": "kertas",
+      "title": "Kapal melalui selat pada 2025",
+      "from": 94301,
+      "value": 102525,
+      "label": "naik daripada 94,301 pada tahun 2024",
+      "pictogram": {
+        "count": 281,
+        "label": "kapal sehari, secara purata"
+      },
+      "takeaway": "Kira-kira satu kapal *setiap lima minit.*",
+      "narration": "102,525 kapal direkodkan pada 2025. Kira-kira satu kapal *setiap lima minit*, siang dan malam.",
+      "source": {
+        "label": "STRAITREP melalui Utusan Malaysia, April 2026",
+        "url": "https://www.utusan.com.my/nasional/2026/04/pertahan-kebebasan-selat-melaka/",
+        "note": "102,525 / 365 = 281 sehari; 1,440 minit / 281 = 5.1 minit"
+      }
+    },
+    {
+      "id": "corong",
+      "type": "diagram",
+      "kind": "corong",
+      "seconds": 8,
+      "transition": "sapu",
+      "title": "Kenapa ia dipanggil *titik cekik*",
+      "labels": [
+        "Lautan Hindi",
+        "Selat Melaka",
+        "Laut China Selatan"
+      ],
+      "blockAt": 0.5,
+      "blockLabel": "Jika tersekat",
+      "narration": "Inilah *titik cekik*. Semua laluan bertemu di satu leher sempit. Jika tersekat, barisan terbentuk dengan cepat."
+    },
+    {
+      "id": "masa",
+      "type": "timeline",
+      "seconds": 10,
+      "transition": "kertas",
+      "title": "Siapa menguasai *Melaka?*",
+      "events": [
+        {
+          "year": 1511,
+          "title": "Portugis menawan Melaka",
+          "date": "Ogos 1511"
+        },
+        {
+          "year": 1641,
+          "title": "Belanda mengambil alih",
+          "date": "14 Januari 1641"
+        },
+        {
+          "year": 1824,
+          "title": "Diserahkan kepada British",
+          "date": "17 Mac 1824",
+          "text": "Perjanjian Inggeris-Belanda"
+        },
+        {
+          "year": 1957,
+          "title": "Merdeka",
+          "date": "31 Ogos 1957"
+        }
+      ],
+      "narration": "Portugis menawan Melaka pada 1511. Belanda mengambil alih pada 1641. British melalui perjanjian 1824. Sehingga kita *merdeka*.",
+      "source": {
+        "label": "Wikipedia: Portuguese Malacca, Dutch Malacca",
+        "url": "https://en.wikipedia.org/wiki/Dutch_Malacca",
+        "note": "Semak semula dengan sumber primer sebelum terbit."
+      }
+    },
+    {
+      "id": "petikan",
+      "type": "kinetic",
+      "seconds": 6,
+      "transition": "zum",
+      "dark": true,
+      "lines": [
+        "Sesiapa yang",
+        "menguasai",
+        "*Melaka,*",
+        "tangannya",
+        "di leher",
+        "*Venice.*"
+      ],
+      "attribution": "Tomé Pires, Suma Oriental, awal abad ke-16 (terjemahan kami)",
+      "source": {
+        "label": "Suma Oriental, terj. Armando Cortesão (Hakluyt Society, 1944)",
+        "url": "https://en.wikipedia.org/wiki/Suma_Oriental"
+      },
+      "narration": "Lebih 500 tahun lalu, Tomé Pires sudah menulis tentangnya."
+    },
+    {
+      "id": "tajuk",
+      "type": "headlines",
+      "seconds": 6,
+      "transition": "sapu",
+      "items": [
+        {
+          "headline": "Strait of Melaka handles nearly a third of global oil flows, remains top chokepoint",
+          "publication": "Malay Mail",
+          "date": "2026-04-06",
+          "url": "https://www.malaymail.com/news/malaysia/2026/04/06/strait-of-melaka-handles-nearly-a-third-of-global-oil-flows-remains-top-chokepoint/215235",
+          "highlight": "nearly a third of global oil flows"
+        },
+        {
+          "headline": "Hormuz crisis throws spotlight on the Malacca Strait",
+          "publication": "The Jakarta Post",
+          "date": "2026-04-24",
+          "url": "https://www.thejakartapost.com/world/2026/04/24/hormuz-crisis-throws-spotlight-on-the-malacca-strait",
+          "highlight": "the Malacca Strait"
+        },
+        {
+          "headline": "Selat sempit, urat nadi ekonomi",
+          "publication": "Berita Harian",
+          "date": "2026-08-03",
+          "url": "https://www.bharian.com.my/amp/hujung-minggu/santai/2026/08/1597086/selat-sempit-urat-nadi-ekonomi",
+          "highlight": "urat nadi ekonomi"
+        }
+      ],
+      "narration": "Dan pada 2026, selat yang sama kembali menjadi *tajuk berita*.",
+      "title": "Hari ini, ia masih *berita dunia*"
+    },
+    {
+      "id": "tutup",
+      "type": "closing",
+      "seconds": 4,
+      "transition": "bunga",
+      "title": "Selat kecil. *Taruhan besar.*",
+      "handle": "The Patriots",
+      "disclosure": "Rajah dan animasi dihasilkan dengan kod. Tiada imej janaan AI. Nombor dan tajuk dipetik daripada sumber yang dinyatakan.",
+      "narration": "Selat kecil. *Taruhan besar*."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: Studio - Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      projek:
+        description: 'Nama projek (fail dalam studio/projects, tanpa .json)'
+        required: true
+        default: ai-bank
+        type: string
+      kualiti:
+        description: 'draf = cepat, 540x960. penuh = 1080x1920'
+        default: penuh
+        type: choice
+        options: [penuh, draf]
+      durasi:
+        description: 'Tempoh (saat)'
+        default: ikut projek
+        type: choice
+        options: [ikut projek, '60', '75', '90', '105', '120']
+  workflow_call:
+    inputs:
+      projek: {type: string, required: true}
+      kualiti: {type: string, default: draf}
+      durasi: {type: string, default: ikut projek}
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: studio
+    env:
+      PROJEK: ${{ inputs.projek }}
+      KUALITI: ${{ inputs.kualiti }}
+      DURASI: ${{ inputs.durasi }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - name: Semak kod dan fakta bersumber
+        run: npm run typecheck && npm test
+      - name: Render MP4
+        id: render
+        run: |
+          args=(--kualiti "$KUALITI")
+          if [ "$DURASI" != "ikut projek" ]; then args+=(--durasi "$DURASI"); fi
+          npm run render -- "$PROJEK" "${args[@]}"
+      - name: Muat naik MP4
+        uses: actions/upload-artifact@v7
+        with:
+          path: studio/out/${{ steps.render.outputs.name }}.mp4
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
+      - name: Muat naik muka depan
+        uses: actions/upload-artifact@v7
+        with:
+          path: studio/out/${{ steps.render.outputs.name }}-muka-depan.jpg
+          archive: false
+          retention-days: 30

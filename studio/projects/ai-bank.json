@@ -1,0 +1,549 @@
+{
+  "title": "AI dah jadi senjata penggodam. Kenapa bank seluruh dunia mula waspada?",
+  "kind": "penuh",
+  "durationSeconds": 100,
+  "scenes": [
+    {
+      "id": "tv",
+      "type": "tv",
+      "seconds": 5.2,
+      "title": "Kenapa bank seluruh dunia *mula waspada?*",
+      "items": [
+        {
+          "place": "Korea Selatan",
+          "headline": "빈틈 노린 금융권 AI 해킹 비상‥\"AI로 방어\"",
+          "translation": "Terjemahan: “Darurat penggodaman AI sasar kelemahan sektor kewangan. Bertahan dengan AI”",
+          "highlight": "금융권 AI 해킹",
+          "publication": "MBC",
+          "date": "2026-10",
+          "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/6855752_37012.html"
+        },
+        {
+          "place": "Malaysia",
+          "headline": "Ancaman siber negara naik ke tahap Waspada mulai 24 Disember - MKN",
+          "highlight": "tahap Waspada",
+          "publication": "RTM",
+          "date": "2026-12",
+          "url": "https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/ancaman-siber-negara-naik-ke-tahap-waspada-mulai-24-disember-mkn/"
+        },
+        {
+          "place": "Dunia",
+          "headline": "South Korea warns of possible AI use in banking hacks",
+          "highlight": "banking hacks",
+          "publication": "France 24",
+          "date": "2026-10-06",
+          "url": "https://www.france24.com/en/live-news/20261006-south-korea-warns-of-possible-ai-use-in-banking-hacks"
+        }
+      ]
+    },
+    {
+      "id": "seronok",
+      "type": "cutouts",
+      "seconds": 5.1,
+      "narration": "Selama ni kita seronok guna AI buat gambar, buat video, buat assignment.",
+      "title": "Kita seronok *guna AI*",
+      "items": [
+        {
+          "icon": "gambar",
+          "label": "Gambar",
+          "cue": "buat gambar"
+        },
+        {
+          "icon": "video",
+          "label": "Video",
+          "cue": "buat video"
+        },
+        {
+          "icon": "tugasan",
+          "label": "Assignment",
+          "cue": "buat assignment"
+        }
+      ],
+      "tigaD": true,
+      "transition": "kertas"
+    },
+    {
+      "id": "hacker",
+      "type": "kinetic",
+      "seconds": 3.1,
+      "narration": "Tapi hacker pun seronok jugak *guna AI!*",
+      "transition": "potong",
+      "dark": true,
+      "lines": [
+        "HACKER",
+        "PUN",
+        "*GUNA AI!*"
+      ]
+    },
+    {
+      "id": "korea",
+      "type": "network",
+      "seconds": 10.5,
+      "narration": "Financial Times pada 25 Disember lepas melaporkan seorang hacker berusia 26 tahun berjaya menembusi sistem keselamatan sehingga *sembilan bank besar* kat Korea Selatan dengan bantuan AI.",
+      "transition": "zum",
+      "title": "Sehingga *sembilan bank* di Korea Selatan",
+      "actor": "Seorang hacker, 26 tahun",
+      "count": 9,
+      "countLabel": "bank, menurut laporan FT",
+      "cue": "sembilan bank",
+      "source": {
+        "label": "Financial Times, 25 Disember 2026",
+        "url": "https://www.ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b",
+        "note": "Disemak melalui liputan yang memetik FT (Berita Harian, Borneo Bulletin, The Nation). FT: 'as many as nine'; serangan dilaporkan berlaku pada Oktober. Artikel asal belum dibuka."
+      },
+      "map": {
+        "camera": [
+          {
+            "at": 0,
+            "center": [
+              70,
+              16
+            ],
+            "span": 112
+          },
+          {
+            "at": 0.06,
+            "center": [
+              74,
+              16
+            ],
+            "span": 112
+          },
+          {
+            "at": 0.34,
+            "center": [
+              127.8,
+              36.2
+            ],
+            "span": 13
+          }
+        ],
+        "highlight": [
+          "410"
+        ],
+        "markers": [
+          {
+            "at": [
+              126.98,
+              37.57
+            ],
+            "label": "Korea Selatan",
+            "start": 0.22,
+            "side": "atas",
+            "strong": true
+          }
+        ],
+        "untilCue": "berjaya menembusi",
+        "glob": true
+      },
+      "tigaD": true
+    },
+    {
+      "id": "data",
+      "type": "number",
+      "seconds": 4.3,
+      "narration": "Maklumat peribadi dan kad kredit sekitar *68,000 individu* berjaya diakses.",
+      "transition": "sapu",
+      "title": "Data peribadi dan kad kredit",
+      "value": 68000,
+      "label": "individu, menurut laporan FT",
+      "cue": "68,000",
+      "pictogram": {
+        "count": 68,
+        "label": "Setiap kad mewakili 1,000 orang",
+        "shape": "kad",
+        "counter": false
+      },
+      "source": {
+        "label": "Financial Times, 25 Disember 2026",
+        "url": "https://www.ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b",
+        "note": "Disemak melalui liputan yang memetik FT (Berita Harian, Borneo Bulletin, The Nation). FT: 'as many as nine'; serangan dilaporkan berlaku pada Oktober. Artikel asal belum dibuka."
+      },
+      "tigaD": true
+    },
+    {
+      "id": "cara",
+      "type": "contrast",
+      "seconds": 11.3,
+      "narration": "Kalau dulu nak cari kelemahan sesebuah sistem mungkin ambil masa yang lama, sekarang AI boleh bantu buat benda tu dengan *lebih pantas* dan dalam skala yang *lebih besar*.",
+      "transition": "kertas",
+      "title": "Apa yang *berubah?*",
+      "items": [
+        {
+          "name": "Dulu",
+          "text": "Manual, satu demi satu",
+          "targets": 3,
+          "speed": 0.5,
+          "cue": "Kalau dulu"
+        },
+        {
+          "name": "Dengan AI",
+          "text": "Automatik, serentak",
+          "targets": 45,
+          "speed": 3,
+          "cue": "sekarang AI"
+        }
+      ],
+      "tigaD": true
+    },
+    {
+      "id": "ecb",
+      "type": "bars",
+      "seconds": 10.5,
+      "narration": "European Central Bank sendiri dedahkan jumlah insiden siber yang dilaporkan oleh bank meningkat daripada 45 kes tahun lepas kepada *90 kes* tahun ni. *Dua kali ganda!*",
+      "transition": "zum",
+      "title": "Insiden siber bank dilaporkan kepada *ECB*",
+      "unit": "Bilangan insiden",
+      "decimals": 0,
+      "items": [
+        {
+          "name": "2025",
+          "value": 45,
+          "cue": "45 kes"
+        },
+        {
+          "name": "2026",
+          "value": 90,
+          "highlight": true,
+          "cue": "90 kes"
+        }
+      ],
+      "stamp": {
+        "text": "2 KALI GANDA!",
+        "cue": "Dua kali ganda"
+      },
+      "source": {
+        "label": "Anneli Tuominen, European Central Bank, 21 Disember 2026",
+        "url": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks",
+        "note": "Angka daripada temu bual Handelsblatt. Tidak menyatakan berapa insiden melibatkan AI."
+      }
+    },
+    {
+      "id": "dunia",
+      "type": "map",
+      "seconds": 9.4,
+      "narration": "Sebab tu bank-bank *seluruh dunia* sekarang tengah sibuk perketat sistem keselamatan masing-masing. Dekat Malaysia, bukan Bank Islam je yang berdepan situasi macam ni.",
+      "transition": "sapu",
+      "camera": [
+        {
+          "at": 0,
+          "center": [
+            8,
+            36
+          ],
+          "span": 108
+        },
+        {
+          "at": 0.16,
+          "center": [
+            14,
+            36
+          ],
+          "span": 106
+        },
+        {
+          "at": 0.42,
+          "center": [
+            118,
+            30
+          ],
+          "span": 104
+        },
+        {
+          "at": 0.52,
+          "center": [
+            122,
+            28
+          ],
+          "span": 102
+        },
+        {
+          "at": 0.8,
+          "center": [
+            109.3,
+            4.2
+          ],
+          "span": 25
+        }
+      ],
+      "highlight": [
+        "458"
+      ],
+      "markers": [
+        {
+          "at": [
+            -9.1,
+            38.7
+          ],
+          "label": "Portugal",
+          "start": 0.06,
+          "end": 0.6,
+          "side": "bawah"
+        },
+        {
+          "at": [
+            2.35,
+            48.8
+          ],
+          "label": "Perancis",
+          "start": 0.11,
+          "end": 0.6,
+          "side": "atas"
+        },
+        {
+          "at": [
+            126.98,
+            37.5
+          ],
+          "label": "Korea Selatan",
+          "start": 0.34,
+          "end": 0.6,
+          "side": "kiri"
+        },
+        {
+          "at": [
+            101.69,
+            3.14
+          ],
+          "label": "Malaysia",
+          "start": 0.6,
+          "side": "atas",
+          "strong": true,
+          "cue": "Dekat Malaysia"
+        }
+      ],
+      "source": {
+        "label": "Berita Harian; Cointelegraph, Disember 2026",
+        "url": "https://www.bharian.com.my/dunia/eropah/2026/12/1770835/bank-terbesar-portugal-gantung-perkhidmatan-dalam-talian-akibat",
+        "note": "Portugal: bank terbesar gantung perkhidmatan. Perancis: kes Crédit Mutuel Arkéa. Penanda ialah negara yang ada laporan insiden bank."
+      },
+      "glob": true
+    },
+    {
+      "id": "tajuk",
+      "type": "headlines",
+      "seconds": 8.2,
+      "narration": "Website Maybank2u pun tak tersedia sehingga diberitahu kelak. Affin Bank, Bank Rakyat dan KWSP pun dah ambil *langkah keselamatan tambahan*.",
+      "transition": "kertas",
+      "note": "*Langkah berjaga-jaga,* bukan bukti digodam",
+      "items": [
+        {
+          "headline": "Maybank2u Remains Offline Until Further Notice",
+          "publication": "Lowyat.NET",
+          "date": "2026-12-26",
+          "url": "https://www.lowyat.net/2026/412239/maybank2u-offline-until-further-notice/",
+          "highlight": "Offline Until Further Notice",
+          "summary": "Aplikasi MAE dan ATM masih beroperasi",
+          "cue": "Website Maybank2u"
+        },
+        {
+          "headline": "Cyber threats prompt banks to beef up security",
+          "publication": "The Star",
+          "date": "2026-12-25",
+          "url": "https://www.thestar.com.my/news/nation/2026/12/25/cyber-threats-prompt-banks-to-beef-up-security",
+          "highlight": "beef up security",
+          "summary": "Affin Bank: perbankan web digantung sementara",
+          "cue": "Affin Bank"
+        },
+        {
+          "headline": "Ancaman siber: Bank Rakyat sekat lima platform diakses dari luar negara",
+          "publication": "Harian Metro",
+          "date": "2026-12",
+          "url": "https://www.hmetro.com.my/mutakhir/2026/12/1452425/ancaman-siber-bank-rakyat-sekat-lima-platform-diakses-dari-luar-negara",
+          "highlight": "sekat lima platform",
+          "cue": "Bank Rakyat"
+        },
+        {
+          "headline": "KWSP sekat akses i-Akaun dan laman web dari luar Malaysia buat sementara waktu",
+          "publication": "SoyaCincau",
+          "date": "2026-12-23",
+          "url": "https://bm.soyacincau.com/2026/12/23/kwsp-sekat-akses-i-akaun-dan-laman-web-dari-luar-malaysia-buat-sementara-waktu/",
+          "highlight": "buat sementara waktu",
+          "cue": "KWSP"
+        }
+      ]
+    },
+    {
+      "id": "bnm",
+      "type": "level",
+      "seconds": 5.1,
+      "narration": "Bank Negara Malaysia sendiri dah *arahkan institusi kewangan* untuk perketat sistem keselamatan.",
+      "transition": "zum",
+      "title": "Tahap ancaman siber negara *dinaikkan*",
+      "from": "SEDERHANA",
+      "to": "WASPADA",
+      "date": "Mulai 24 Disember 2026",
+      "cue": "sendiri dah",
+      "card": {
+        "heading": "Bank Negara Malaysia, 20 Disember 2026",
+        "text": "Institusi kewangan diarah *perkukuh keselamatan siber*",
+        "cue": "arahkan institusi"
+      },
+      "source": {
+        "label": "MKN, 19 Disember 2026; Bank Negara Malaysia",
+        "url": "https://www.bnm.gov.my/news/ensuring-safe-and-reliable-access-to-financial-services/",
+        "note": "Tahap ancaman: https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/ancaman-siber-negara-naik-ke-tahap-waspada-mulai-24-disember-mkn/"
+      }
+    },
+    {
+      "id": "beza",
+      "type": "split",
+      "seconds": 9.8,
+      "narration": "Tapi aplikasi bank tak boleh buka *tak bermaksud* bank tu dah tak ada duit. BNM sendiri dah tegaskan bahawa sistem kewangan Malaysia *masih kukuh*.",
+      "transition": "bunga",
+      "left": {
+        "label": "Akses aplikasi",
+        "screen": "Perkhidmatan tidak tersedia buat sementara",
+        "cue": "aplikasi bank"
+      },
+      "right": {
+        "label": "Kewangan bank",
+        "records": [
+          "Deposit pelanggan",
+          "Modal bank",
+          "Rekod kewangan"
+        ],
+        "cue": "tak bermaksud"
+      },
+      "message": [
+        "GANGGUAN APLIKASI",
+        "BANK KEHABISAN DUIT"
+      ],
+      "messageCue": "tak ada duit",
+      "statement": {
+        "text": "Sistem kewangan Malaysia *kekal kukuh dan berdaya tahan.*",
+        "attribution": "Bank Negara Malaysia, 20 Disember 2026 (terjemahan kami)",
+        "cue": "BNM sendiri"
+      },
+      "source": {
+        "label": "Bank Negara Malaysia, 20 Disember 2026",
+        "url": "https://www.bnm.gov.my/news/ensuring-safe-and-reliable-access-to-financial-services/",
+        "note": "Asal: 'sound and resilient'; juga 'strong capital and liquidity positions'."
+      },
+      "tigaD": true
+    },
+    {
+      "id": "pulih",
+      "type": "checklist",
+      "seconds": 4.3,
+      "narration": "Bank Islam pun tengah berusaha pulihkan perkhidmatan *satu per satu*.",
+      "transition": "kertas",
+      "title": "Bank Islam pulih *berperingkat*",
+      "items": [
+        {
+          "text": "Semak baki akaun",
+          "date": "BIMB Mobile",
+          "done": true
+        },
+        {
+          "text": "DuitNow QR dan DuitNow Transfer",
+          "date": "BIMB Mobile, 21 Disember",
+          "done": true
+        },
+        {
+          "text": "Pindahan akaun dan JomPAY",
+          "date": "BIMB Mobile, 23 Disember",
+          "done": true
+        },
+        {
+          "text": "BIMB Web",
+          "date": "Tarikh pulih belum disahkan",
+          "done": false
+        }
+      ],
+      "asOf": "Berdasarkan laporan sehingga 25 Disember 2026",
+      "source": {
+        "label": "Notis Bank Islam; RTM; Lowyat.NET, Disember 2026",
+        "url": "https://berita.rtm.gov.my/niaga/senarai-berita-niaga/senarai-artikel/bank-islam-pulihkan-perkhidmatan-duitnow-qr-transfer-secara-berperingkat/",
+        "note": "JomPAY: https://www.lowyat.net/2026/412132/bank-islam-transfers-jompay-app-limit/ . SEMAK STATUS TERKINI SEBELUM TERBIT."
+      }
+    },
+    {
+      "id": "kalendar",
+      "type": "calendar",
+      "seconds": 8.6,
+      "narration": "Sampai *cuti Krismas* pun diorang buka cawangan untuk bantu pertanyaan pelanggan. Waktu operasi cawangan jugak dilanjutkan antara *27 hingga 31 Disember*.",
+      "transition": "sapu",
+      "title": "Cawangan Bank Islam *dibuka*",
+      "month": "2026-12",
+      "marks": [
+        {
+          "from": 19,
+          "to": 20,
+          "label": "Dibuka pada hujung minggu"
+        },
+        {
+          "from": 25,
+          "to": 25,
+          "label": "Pertanyaan dan urusan bukan transaksi",
+          "cue": "cuti Krismas"
+        },
+        {
+          "from": 27,
+          "to": 31,
+          "label": "Waktu operasi khas cawangan",
+          "cue": "27 hingga"
+        }
+      ],
+      "source": {
+        "label": "Notis Waktu Operasi Cawangan, Bank Islam",
+        "url": "https://www.bankislam.com/ticker/announcements/",
+        "note": "27–31 Disember: hanya tajuk notis disahkan; jam operasi belum disemak."
+      }
+    },
+    {
+      "id": "staf",
+      "type": "people",
+      "seconds": 7.0,
+      "narration": "Kesian jugak dekat staf Bank Islam ni. Orang lain cuti, diorang kena datang kerja untuk *bantu pelanggan*.",
+      "transition": "zum",
+      "title": "Orang lain cuti. *Mereka bekerja.*",
+      "sign": "KAUNTER PERTANYAAN",
+      "tigaD": true
+    },
+    {
+      "id": "jaga",
+      "type": "safety",
+      "seconds": 7.8,
+      "narration": "Tak salah pun nak komplen. Cuma dalam keadaan sekarang, kena *lebih berhati-hati* dan jangan mudah panik.",
+      "transition": "kertas",
+      "title": "Berhati-hati, *jangan panik*",
+      "tips": [
+        {
+          "text": "Jangan kongsi *OTP, PIN atau password*",
+          "cue": "nak komplen"
+        },
+        {
+          "text": "Gunakan *saluran rasmi* bank",
+          "cue": "dalam keadaan"
+        },
+        {
+          "text": "Mangsa scam? Hubungi *NSRC 997*",
+          "cue": "lebih berhati-hati"
+        }
+      ],
+      "source": {
+        "label": "NSRC 997, portal rasmi Kerajaan Malaysia",
+        "url": "https://www.malaysia.gov.my/my/topics/hotline-nsrc-997"
+      },
+      "tigaD": true
+    },
+    {
+      "id": "tutup",
+      "type": "closing",
+      "seconds": 4.5,
+      "transition": "bunga",
+      "title": "KANDUNGAN KERJASAMA BERBAYAR BERKAITAN BANK ISLAM.",
+      "handle": "The Patriots",
+      "disclosure": "Ilustrasi dan animasi dihasilkan dengan kod. Tiada imej janaan AI. Siluet tidak menggambarkan individu sebenar.",
+      "sources": [
+        "Financial Times, 25 Disember 2026",
+        "European Central Bank, 21 Disember 2026",
+        "Bank Negara Malaysia, 20 Disember 2026",
+        "Majlis Keselamatan Negara, 19 Disember 2026",
+        "Bank Islam, RTM, MBC, France 24, Berita Harian, Cointelegraph",
+        "Lowyat.NET, The Star, Harian Metro, SoyaCincau"
+      ]
+    }
+  ]
+}
