@@ -22,11 +22,11 @@ export const Subtitles: React.FC<{cues: Cue[]}> = ({cues}) => {
   const p = ramp(frame, cue.from, 5);
   return (
     <div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, bottom: 1920 - SAFE.subtitleBottom, textAlign: 'center', opacity: p, transform: `translateY(${(1 - p) * 10}px)`}}>
-      <span style={{display: 'inline-block', maxWidth: '100%', boxSizing: 'border-box', background: C.ink, color: C.clip, fontFamily: F.display, fontWeight: 600, fontSize: 48, lineHeight: 1.22, padding: '12px 26px 16px'}}>
+      <span style={{display: 'inline-block', maxWidth: '100%', boxSizing: 'border-box', background: cue.second ? C.mark : C.ink, color: cue.second ? C.ink : C.clip, fontFamily: F.display, fontWeight: 600, fontSize: 48, lineHeight: 1.22, padding: '12px 26px 16px'}}>
         {balance(cue.words).map((line, l) => (
           <div key={l}>
             {line.map((w, i) => (
-              <span key={i} style={{color: w.strong ? C.mark : undefined}}>
+              <span key={i} style={{color: w.strong ? (cue.second ? C.marun : C.mark) : undefined}}>
                 {w.text}{' '}
               </span>
             ))}

@@ -34,7 +34,7 @@ const base = {
   seconds: z.number().min(1.5).max(40),
   narration: z.string().optional(),
   /** Sari kata bermasa (saat dari mula "voice"). Mesti sama dengan "narration". */
-  captions: z.array(z.strictObject({from: z.number().min(0), to: z.number().positive(), text})).min(1).optional(),
+  captions: z.array(z.strictObject({from: z.number().min(0), to: z.number().positive(), text, /** Penutur kedua: kotak sari kata berwarna aprikot. */ kedua: z.boolean().optional()})).min(1).optional(),
   voice: z.string().optional(), // rakaman untuk babak ini sahaja, relatif kepada public/assets/
   source: sourceSchema.optional(),
   transition: z.enum(TRANSITIONS).optional(), // cara babak ini MASUK

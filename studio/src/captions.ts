@@ -2,7 +2,7 @@ import type {Slot} from './timing';
 import {FPS} from './timing';
 
 export type Word = {text: string; strong: boolean};
-export type Cue = {from: number; to: number; words: Word[]};
+export type Cue = {from: number; to: number; words: Word[]; second?: boolean};
 
 /** "Lebarnya *2.7 km* sahaja" → perkataan dengan tanda penekanan. */
 export const parseRich = (input: string): Word[] => {
@@ -64,14 +64,14 @@ export const chunkWords = (words: Word[], max = 52): Word[][] => {
 };
 
 /** Masa sari kata ikut kadar aksara, dalam tempoh bercakap setiap babak. */
-export const cuesFromNarration = (scenes: {narration?: string; captions?: {from: number; to: number; text: string}[]}[], slots: Slot[], speech: ({lead: number; seconds: number} | undefined)[] = []): Cue[] =>
+export const cuesFromNarration = (scenes: {narration?: string; captions?: {from: number; to: number; text: string; kedua?: boolean}[]}[], slots: Slot[], speech: ({lead: number; seconds: number} | undefined)[] = []): Cue[] =>
   scenes.flatMap((scene, i) => {
     const slot = slots[i]!;
     if (!scene.narration) return [];
     // Masa sebenar daripada rakaman, jika ada; jika tidak, dianggar ikut panjang ayat.
     if (scene.captions && speech[i]) {
       const at = (s: number) => slot.start + Math.round((speech[i]!.lead + s) * FPS);
-      return scene.captions.map((c) => ({from: at(c.from), to: Math.min(slot.start + slot.frames, at(c.to)), words: parseRich(c.text)}));
+      return scene.captions.map((c) => ({from: at(c.from), to: Math.min(slot.start + slot.frames, at(c.to)), words: parseRich(c.text), ...(c.kedua ? {second: true} : {})}));
     }
     const chunks = chunkWords(parseRich(scene.narration));
     const lead = Math.round((speech[i]?.lead ?? 0.1) * FPS);
