@@ -133,7 +133,7 @@ export const TvWall: React.FC<{scene: SceneOf<'tv'>}> = ({scene}) => {
           <div key={now} style={{position: 'absolute', left: SAFE.left, top: 215, fontFamily: F.display, fontWeight: 800, fontSize: 112, lineHeight: 1, letterSpacing: '-0.04em', color: C.ink, background: C.mark, padding: '6px 28px 20px', transform: `scale(${lerp(1.25, 1, now ? ramp(frame, starts[now]!, 7) : 1)})`, transformOrigin: '0 50%'}}>{item.place}</div>
           {item.translation ? (
             <div style={{position: 'absolute', left: SAFE.left, top: 1130, width: CONTENT_WIDTH}}>
-              <Tag start={now ? starts[now]! + 3 : -20} size={40} style={{whiteSpace: 'normal'}}>{item.translation}</Tag>
+              <Tag start={now ? starts[now]! + 3 : -20} size={36} style={{whiteSpace: 'normal'}}>{item.translation}</Tag>
             </div>
           ) : null}
         </>
