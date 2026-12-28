@@ -101,7 +101,7 @@ const Tv: React.FC<{item: Item; at: V3; turn: number; look: {bg: string; ink: st
 export const TvWall: React.FC<{scene: SceneOf<'tv'>}> = ({scene}) => {
   const {frame, frames, image} = useScene();
   const n = scene.items.length;
-  const pull = Math.round(frames * 0.7);
+  const pull = Math.round(frames * 0.62);
   const each = pull / n;
   const whip = Math.min(9, each * 0.35);
   const starts = useMemo(() => scene.items.map((_, i) => Math.round(i * each)), [scene.items, each]);

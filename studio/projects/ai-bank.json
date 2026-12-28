@@ -5,8 +5,8 @@
     {
       "id": "tv",
       "type": "tv",
-      "seconds": 5,
-      "title": "Kenapa bank seluruh dunia *mula waspada?*",
+      "seconds": 5.6,
+      "title": "Kenapa bank satu dunia *tengah risau?*",
       "items": [
         {
           "place": "Berita Korea",
@@ -35,14 +35,28 @@
           "date": "2026-10-06",
           "url": "https://www.france24.com/en/live-news/20261006-south-korea-warns-of-possible-ai-use-in-banking-hacks"
         }
-      ]
+      ],
+      "captions": [
+        {
+          "from": 2.86,
+          "to": 3.9,
+          "text": "Kenapa bank *satu dunia*"
+        },
+        {
+          "from": 3.9,
+          "to": 5.25,
+          "text": "tengah risau sekarang ni?"
+        }
+      ],
+      "narration": "Kenapa bank *satu dunia* tengah risau sekarang ni?",
+      "voice": "suara/ai-bank/tv.m4a"
     },
     {
       "id": "seronok",
       "type": "cutouts",
       "seconds": 1.5,
-      "narration": "Kita ni seronok guna AI buat gambar, buat video, buat assignment.",
-      "title": "Kita seronok *guna AI*",
+      "narration": "Kita ni guna AI buat gambar, buat video, siapkan assignment.",
+      "title": "Kita *guna AI*",
       "items": [
         {
           "icon": "gambar",
@@ -57,7 +71,7 @@
         {
           "icon": "tugasan",
           "label": "Assignment",
-          "cue": "buat assignment"
+          "cue": "siapkan assignment"
         }
       ],
       "tigaD": true,
@@ -65,18 +79,18 @@
       "captions": [
         {
           "from": 0.0,
-          "to": 2.02,
-          "text": "Kita ni seronok guna AI"
+          "to": 1.18,
+          "text": "Kita ni guna AI"
         },
         {
-          "from": 2.02,
-          "to": 3.82,
+          "from": 1.18,
+          "to": 2.7,
           "text": "buat gambar, buat video,"
         },
         {
-          "from": 3.82,
-          "to": 5.04,
-          "text": "buat assignment."
+          "from": 2.7,
+          "to": 3.88,
+          "text": "siapkan assignment."
         }
       ],
       "voice": "suara/ai-bank/seronok.m4a"
@@ -85,7 +99,7 @@
       "id": "hacker",
       "type": "kinetic",
       "seconds": 1.5,
-      "narration": "Tapi hacker pun seronok jugak *guna AI.*",
+      "narration": "Tapi hacker pun guna AI jugak, *tau!*",
       "transition": "potong",
       "dark": true,
       "lines": [
@@ -96,13 +110,13 @@
       "captions": [
         {
           "from": 0.0,
-          "to": 0.74,
+          "to": 0.96,
           "text": "Tapi hacker pun"
         },
         {
-          "from": 0.74,
-          "to": 2.23,
-          "text": "seronok jugak *guna AI.*"
+          "from": 0.96,
+          "to": 2.51,
+          "text": "guna AI jugak, *tau!*"
         }
       ],
       "voice": "suara/ai-bank/hacker.m4a"
@@ -111,9 +125,9 @@
       "id": "korea",
       "type": "network",
       "seconds": 1.5,
-      "narration": "Pada 25 Disember lepas, Financial Times melaporkan seorang hacker berusia 26 tahun berjaya menembusi sistem keselamatan sehingga *sembilan bank besar* dekat Korea Selatan ni dengan bantuan AI.",
+      "narration": "25 Disember hari tu, Financial Times lapor, ada seorang hacker berumur 26 tahun didakwa pecah masuk sistem sampai *sembilan bank* dekat Korea Selatan. Dia buat dengan *bantuan AI.*",
       "transition": "zum",
-      "title": "Sehingga *sembilan bank* di Korea Selatan",
+      "title": "Didakwa ceroboh sehingga *sembilan bank*",
       "actor": "Seorang hacker, 26 tahun",
       "count": 9,
       "countLabel": "bank, menurut laporan FT",
@@ -165,40 +179,40 @@
             "strong": true
           }
         ],
-        "untilCue": "berjaya menembusi",
+        "untilCue": "didakwa pecah",
         "glob": true
       },
       "tigaD": true,
       "captions": [
         {
-          "from": 0.48,
-          "to": 2.38,
-          "text": "Pada 25 Disember lepas,"
+          "from": 0.0,
+          "to": 1.28,
+          "text": "25 Disember hari tu,"
         },
         {
-          "from": 2.38,
-          "to": 3.94,
-          "text": "Financial Times melaporkan"
+          "from": 1.28,
+          "to": 3.02,
+          "text": "Financial Times lapor,"
         },
         {
-          "from": 3.94,
-          "to": 6.54,
-          "text": "seorang hacker berusia 26 tahun"
+          "from": 3.02,
+          "to": 5.1,
+          "text": "ada seorang hacker berumur 26 tahun"
         },
         {
-          "from": 6.54,
-          "to": 8.94,
-          "text": "berjaya menembusi sistem keselamatan"
+          "from": 5.1,
+          "to": 6.78,
+          "text": "didakwa pecah masuk sistem"
         },
         {
-          "from": 8.94,
-          "to": 10.56,
-          "text": "sehingga *sembilan bank besar*"
+          "from": 6.78,
+          "to": 8.8,
+          "text": "sampai *sembilan bank* dekat Korea Selatan."
         },
         {
-          "from": 10.56,
-          "to": 13.62,
-          "text": "dekat Korea Selatan ni dengan bantuan AI."
+          "from": 8.8,
+          "to": 10.5,
+          "text": "Dia buat dengan *bantuan AI.*"
         }
       ],
       "voice": "suara/ai-bank/korea.m4a"
@@ -207,7 +221,7 @@
       "id": "data",
       "type": "number",
       "seconds": 1.5,
-      "narration": "Maklumat peribadi dan kad kredit sekitar *68,000 individu* pun berjaya kena akses.",
+      "narration": "Data peribadi dengan maklumat kad kredit dalam *68,000 orang* dilaporkan terjejas.",
       "transition": "sapu",
       "title": "Data peribadi dan kad kredit",
       "value": 68000,
@@ -227,19 +241,19 @@
       "tigaD": true,
       "captions": [
         {
-          "from": 0.02,
-          "to": 1.58,
-          "text": "Maklumat peribadi dan kad kredit"
+          "from": 0.0,
+          "to": 2.04,
+          "text": "Data peribadi dengan maklumat kad kredit"
         },
         {
-          "from": 1.58,
-          "to": 3.36,
-          "text": "sekitar *68,000 individu*"
+          "from": 2.04,
+          "to": 3.6,
+          "text": "dalam *68,000 orang*"
         },
         {
-          "from": 3.36,
-          "to": 4.79,
-          "text": "pun berjaya kena akses."
+          "from": 3.6,
+          "to": 4.88,
+          "text": "dilaporkan terjejas."
         }
       ],
       "voice": "suara/ai-bank/data.m4a"
@@ -248,7 +262,7 @@
       "id": "cara",
       "type": "contrast",
       "seconds": 1.5,
-      "narration": "Kalau dulu nak cari kelemahan sesebuah sistem, ambil masa lama. Sekarang AI bantu buat benda tu dengan *cepat* dan *skala besar.*",
+      "narration": "Dulu, nak cari lubang dalam satu sistem pun makan masa. Sekarang ada AI, kerja tu jadi *lagi laju,* dan boleh buat *banyak sekali gus.*",
       "transition": "kertas",
       "title": "Apa yang *berubah?*",
       "items": [
@@ -257,37 +271,42 @@
           "text": "Manual, satu demi satu",
           "targets": 3,
           "speed": 0.5,
-          "cue": "Kalau dulu"
+          "cue": "nak cari"
         },
         {
           "name": "Dengan AI",
           "text": "Automatik, serentak",
           "targets": 45,
           "speed": 3,
-          "cue": "sekarang AI"
+          "cue": "Sekarang ada AI"
         }
       ],
       "tigaD": true,
       "captions": [
         {
           "from": 0.0,
-          "to": 1.46,
-          "text": "Kalau dulu nak cari kelemahan"
+          "to": 2.04,
+          "text": "Dulu, nak cari lubang dalam satu sistem"
         },
         {
-          "from": 1.46,
-          "to": 3.68,
-          "text": "sesebuah sistem, ambil masa lama."
+          "from": 2.04,
+          "to": 3.12,
+          "text": "pun makan masa."
         },
         {
-          "from": 3.68,
-          "to": 5.86,
-          "text": "Sekarang AI bantu buat benda tu"
+          "from": 3.12,
+          "to": 4.14,
+          "text": "Sekarang ada AI,"
         },
         {
-          "from": 5.86,
-          "to": 7.81,
-          "text": "dengan *cepat* dan *skala besar.*"
+          "from": 4.14,
+          "to": 5.6,
+          "text": "kerja tu jadi *lagi laju,*"
+        },
+        {
+          "from": 5.6,
+          "to": 7.38,
+          "text": "dan boleh buat *banyak sekali gus.*"
         }
       ],
       "voice": "suara/ai-bank/cara.m4a"
@@ -296,7 +315,7 @@
       "id": "ecb",
       "type": "bars",
       "seconds": 1.5,
-      "narration": "European Central Bank sendiri pun dedahkan jumlah insiden siber yang dilaporkan oleh bank meningkat daripada 45 kes tahun lepas. Lepas tu hari ni *90 kes.* *Dua kali ganda* tu!",
+      "narration": "Dekat Eropah pun sama. Bank pusat dia cakap, tahun lepas bank lapor 45 kes insiden siber. Tahun ni, *90 kes.* *Dua kali ganda* dah tu!",
       "transition": "zum",
       "title": "Insiden siber bank dilaporkan kepada *ECB*",
       "unit": "Bilangan insiden",
@@ -325,34 +344,34 @@
       },
       "captions": [
         {
-          "from": 0.12,
-          "to": 2.26,
-          "text": "European Central Bank sendiri pun"
+          "from": 0.0,
+          "to": 1.3,
+          "text": "Dekat Eropah pun sama."
         },
         {
-          "from": 2.26,
-          "to": 4.44,
-          "text": "dedahkan jumlah insiden siber"
+          "from": 1.3,
+          "to": 2.48,
+          "text": "Bank pusat dia cakap,"
         },
         {
-          "from": 4.44,
-          "to": 5.72,
-          "text": "yang dilaporkan oleh bank"
+          "from": 2.48,
+          "to": 3.94,
+          "text": "tahun lepas bank lapor"
         },
         {
-          "from": 5.72,
-          "to": 8.42,
-          "text": "meningkat daripada 45 kes tahun lepas."
+          "from": 3.94,
+          "to": 5.78,
+          "text": "45 kes insiden siber."
         },
         {
-          "from": 8.42,
-          "to": 10.14,
-          "text": "Lepas tu hari ni *90 kes.*"
+          "from": 5.78,
+          "to": 7.78,
+          "text": "Tahun ni, *90 kes.*"
         },
         {
-          "from": 10.14,
-          "to": 11.87,
-          "text": "*Dua kali ganda* tu!"
+          "from": 7.78,
+          "to": 9.14,
+          "text": "*Dua kali ganda* dah tu!"
         }
       ],
       "voice": "suara/ai-bank/ecb.m4a",
@@ -362,7 +381,7 @@
       "id": "dunia",
       "type": "map",
       "seconds": 1.5,
-      "narration": "Sebab itulah bank-bank kat *seluruh dunia* sekarang ni tengah sibuk memperketatkan sistem keselamatan masing-masing. Haa, tak terkecuali dekat Malaysia jugak. Bukan Bank Islam je yang berdepan situasi macam ni.",
+      "narration": "Sebab tu bank *satu dunia* tengah sibuk ketatkan keselamatan. Malaysia pun sama, dan *bukan Bank Islam je* yang terkesan.",
       "transition": "sapu",
       "camera": [
         {
@@ -382,7 +401,7 @@
           "span": 106
         },
         {
-          "at": 0.38,
+          "at": 0.3,
           "center": [
             118,
             30
@@ -390,7 +409,7 @@
           "span": 104
         },
         {
-          "at": 0.46,
+          "at": 0.42,
           "center": [
             122,
             28
@@ -398,7 +417,7 @@
           "span": 102
         },
         {
-          "at": 0.66,
+          "at": 0.62,
           "center": [
             109.3,
             4.2
@@ -449,7 +468,7 @@
           "start": 0.6,
           "side": "atas",
           "strong": true,
-          "cue": "Dekat Malaysia"
+          "cue": "Malaysia pun sama"
         }
       ],
       "source": {
@@ -460,34 +479,24 @@
       "glob": true,
       "captions": [
         {
-          "from": 0.02,
-          "to": 1.98,
-          "text": "Sebab itulah bank-bank kat *seluruh dunia*"
+          "from": 0.0,
+          "to": 1.32,
+          "text": "Sebab tu bank *satu dunia*"
         },
         {
-          "from": 1.98,
-          "to": 3.94,
-          "text": "sekarang ni tengah sibuk memperketatkan"
+          "from": 1.32,
+          "to": 3.2,
+          "text": "tengah sibuk ketatkan keselamatan."
         },
         {
-          "from": 3.94,
-          "to": 5.7,
-          "text": "sistem keselamatan masing-masing."
+          "from": 3.2,
+          "to": 4.42,
+          "text": "Malaysia pun sama,"
         },
         {
-          "from": 5.7,
-          "to": 8.14,
-          "text": "Haa, tak terkecuali dekat Malaysia jugak."
-        },
-        {
-          "from": 8.14,
-          "to": 9.2,
-          "text": "Bukan Bank Islam je"
-        },
-        {
-          "from": 9.2,
-          "to": 10.73,
-          "text": "yang berdepan situasi macam ni."
+          "from": 4.42,
+          "to": 6.35,
+          "text": "dan *bukan Bank Islam je* yang terkesan."
         }
       ],
       "voice": "suara/ai-bank/dunia.m4a"
@@ -496,7 +505,7 @@
       "id": "tajuk",
       "type": "headlines",
       "seconds": 1.5,
-      "narration": "Website Maybank2u pun tak tersedia sehingga diberitahu kelak. Affin Bank, Bank Rakyat dan KWSP pun dah ambil *langkah keselamatan tambahan.*",
+      "narration": "Website Maybank2u pun tutup dulu sampai diberitahu kelak. Affin Bank, Bank Rakyat dengan KWSP pun dah tambah langkah keselamatan. Tapi *jangan salah faham.* Ni *langkah berjaga-jaga,* bukan maksudnya semua dah kena hack.",
       "transition": "kertas",
       "note": "*Langkah berjaga-jaga,* bukan bukti digodam",
       "items": [
@@ -537,24 +546,39 @@
       ],
       "captions": [
         {
-          "from": 0.0,
-          "to": 2.46,
-          "text": "Website Maybank2u pun tak tersedia"
+          "from": 0.02,
+          "to": 2.2,
+          "text": "Website Maybank2u pun tutup dulu"
         },
         {
-          "from": 2.46,
-          "to": 3.9,
-          "text": "sehingga diberitahu kelak."
+          "from": 2.2,
+          "to": 3.38,
+          "text": "sampai diberitahu kelak."
         },
         {
-          "from": 3.9,
-          "to": 6.38,
-          "text": "Affin Bank, Bank Rakyat dan KWSP"
+          "from": 3.38,
+          "to": 6.0,
+          "text": "Affin Bank, Bank Rakyat dengan KWSP"
         },
         {
-          "from": 6.38,
-          "to": 8.41,
-          "text": "pun dah ambil *langkah keselamatan tambahan.*"
+          "from": 6.0,
+          "to": 7.82,
+          "text": "pun dah tambah langkah keselamatan."
+        },
+        {
+          "from": 7.82,
+          "to": 9.02,
+          "text": "Tapi *jangan salah faham.*"
+        },
+        {
+          "from": 9.02,
+          "to": 10.26,
+          "text": "Ni *langkah berjaga-jaga,*"
+        },
+        {
+          "from": 10.26,
+          "to": 12.01,
+          "text": "bukan maksudnya semua dah kena hack."
         }
       ],
       "voice": "suara/ai-bank/tajuk.m4a"
@@ -562,18 +586,18 @@
     {
       "id": "bnm",
       "type": "level",
-      "seconds": 1.5,
-      "narration": "Bank Negara Malaysia sendiri dah *arahkan institusi kewangan* untuk memperketatkan sistem keselamatan.",
+      "seconds": 4.4,
+      "narration": "Bank Negara pun dah arahkan bank-bank *kuatkan keselamatan siber* diorang.",
       "transition": "zum",
       "title": "Tahap ancaman siber negara *dinaikkan*",
       "from": "SEDERHANA",
       "to": "WASPADA",
       "date": "Mulai 24 Disember 2026",
-      "cue": "sendiri dah",
+      "cue": "Bank Negara",
       "card": {
         "heading": "Bank Negara Malaysia, 20 Disember 2026",
         "text": "Institusi kewangan diarah *perkukuh keselamatan siber*",
-        "cue": "arahkan institusi"
+        "cue": "arahkan bank-bank"
       },
       "source": {
         "label": "MKN, 19 Disember 2026; Bank Negara Malaysia",
@@ -582,24 +606,14 @@
       },
       "captions": [
         {
-          "from": 0.02,
-          "to": 1.6,
-          "text": "Bank Negara Malaysia sendiri"
+          "from": 0.0,
+          "to": 1.56,
+          "text": "Bank Negara pun dah arahkan bank-bank"
         },
         {
-          "from": 1.6,
-          "to": 3.46,
-          "text": "dah *arahkan institusi kewangan*"
-        },
-        {
-          "from": 3.46,
-          "to": 4.64,
-          "text": "untuk memperketatkan"
-        },
-        {
-          "from": 4.64,
-          "to": 5.87,
-          "text": "sistem keselamatan."
+          "from": 1.56,
+          "to": 3.18,
+          "text": "*kuatkan keselamatan siber* diorang."
         }
       ],
       "voice": "suara/ai-bank/bnm.m4a"
@@ -608,12 +622,12 @@
       "id": "beza",
       "type": "split",
       "seconds": 1.5,
-      "narration": "Tapi aplikasi bank tak boleh buka *tak bermaksud* bank tu tak ada duit. BNM sendiri dah tegaskan bahawa sistem kewangan Malaysia *masih kukuh.*",
+      "narration": "Habis tu, *duit kita macam mana?* App tak boleh buka, bukan bermaksud bank tu dah tak ada duit. Bank Negara sendiri cakap, sistem kewangan kita *masih kukuh.*",
       "transition": "bunga",
       "left": {
         "label": "Akses aplikasi",
         "screen": "Perkhidmatan tidak tersedia buat sementara",
-        "cue": "aplikasi bank"
+        "cue": "App tak"
       },
       "right": {
         "label": "Kewangan bank",
@@ -622,17 +636,17 @@
           "Modal bank",
           "Rekod kewangan"
         ],
-        "cue": "tak bermaksud"
+        "cue": "bukan bermaksud"
       },
       "message": [
         "GANGGUAN APLIKASI",
         "BANK KEHABISAN DUIT"
       ],
-      "messageCue": "tak ada duit",
+      "messageCue": "dah tak ada duit",
       "statement": {
         "text": "Sistem kewangan Malaysia *kekal kukuh dan berdaya tahan.*",
         "attribution": "Bank Negara Malaysia, 20 Disember 2026",
-        "cue": "BNM sendiri"
+        "cue": "Bank Negara sendiri"
       },
       "source": {
         "label": "Bank Negara Malaysia, 20 Disember 2026",
@@ -643,23 +657,28 @@
       "captions": [
         {
           "from": 0.0,
-          "to": 2.42,
-          "text": "Tapi aplikasi bank tak boleh buka"
+          "to": 1.74,
+          "text": "Habis tu, *duit kita macam mana?*"
         },
         {
-          "from": 2.42,
-          "to": 4.08,
-          "text": "*tak bermaksud* bank tu tak ada duit."
+          "from": 1.74,
+          "to": 2.76,
+          "text": "App tak boleh buka,"
         },
         {
-          "from": 4.08,
-          "to": 5.86,
-          "text": "BNM sendiri dah tegaskan bahawa"
+          "from": 2.76,
+          "to": 4.52,
+          "text": "bukan bermaksud bank tu dah tak ada duit."
         },
         {
-          "from": 5.86,
-          "to": 8.11,
-          "text": "sistem kewangan Malaysia *masih kukuh.*"
+          "from": 4.52,
+          "to": 5.92,
+          "text": "Bank Negara sendiri cakap,"
+        },
+        {
+          "from": 5.92,
+          "to": 7.6,
+          "text": "sistem kewangan kita *masih kukuh.*"
         }
       ],
       "voice": "suara/ai-bank/beza.m4a"
@@ -667,8 +686,8 @@
     {
       "id": "pulih",
       "type": "checklist",
-      "seconds": 1.5,
-      "narration": "Bank Islam pun tengah berusaha pulihkan perkhidmatan *satu per satu.*",
+      "seconds": 4.4,
+      "narration": "Bank Islam pun tengah pulihkan servis dia *sikit-sikit.*",
       "transition": "kertas",
       "title": "Bank Islam pulih *berperingkat*",
       "items": [
@@ -701,14 +720,14 @@
       },
       "captions": [
         {
-          "from": 0.08,
-          "to": 1.96,
-          "text": "Bank Islam pun tengah berusaha"
+          "from": 0.0,
+          "to": 1.48,
+          "text": "Bank Islam pun tengah pulihkan"
         },
         {
-          "from": 1.96,
-          "to": 4.3,
-          "text": "pulihkan perkhidmatan *satu per satu.*"
+          "from": 1.48,
+          "to": 2.66,
+          "text": "servis dia *sikit-sikit.*"
         }
       ],
       "voice": "suara/ai-bank/pulih.m4a"
@@ -717,7 +736,7 @@
       "id": "kalendar",
       "type": "calendar",
       "seconds": 1.5,
-      "narration": "Sampai *cuti Krismas* pun diorang buka cawangan tu untuk bantu pertanyaan pelanggan. Waktu operasi cawangan jugak dilanjutkan antara *27 hingga 31 Disember.*",
+      "narration": "*Cuti Krismas* pun cawangan buka, nak tolong pelanggan. Waktu operasi pun dilanjutkan, dari *27 sampai 31 Disember.*",
       "transition": "sapu",
       "title": "Cawangan Bank Islam *dibuka*",
       "month": "2026-12",
@@ -737,7 +756,7 @@
           "from": 27,
           "to": 31,
           "label": "Waktu operasi khas cawangan",
-          "cue": "27 hingga"
+          "cue": "27 sampai"
         }
       ],
       "source": {
@@ -747,29 +766,24 @@
       },
       "captions": [
         {
-          "from": 0.02,
-          "to": 1.3,
-          "text": "Sampai *cuti Krismas* pun"
+          "from": 0.0,
+          "to": 1.8,
+          "text": "*Cuti Krismas* pun cawangan buka,"
         },
         {
-          "from": 1.3,
-          "to": 2.84,
-          "text": "diorang buka cawangan tu"
+          "from": 1.8,
+          "to": 2.86,
+          "text": "nak tolong pelanggan."
         },
         {
-          "from": 2.84,
-          "to": 4.44,
-          "text": "untuk bantu pertanyaan pelanggan."
+          "from": 2.86,
+          "to": 4.48,
+          "text": "Waktu operasi pun dilanjutkan,"
         },
         {
-          "from": 4.44,
-          "to": 6.62,
-          "text": "Waktu operasi cawangan jugak dilanjutkan"
-        },
-        {
-          "from": 6.62,
-          "to": 9.05,
-          "text": "antara *27 hingga 31 Disember.*"
+          "from": 4.48,
+          "to": 7.06,
+          "text": "dari *27 sampai 31 Disember.*"
         }
       ],
       "voice": "suara/ai-bank/kalendar.m4a"
@@ -778,7 +792,7 @@
       "id": "staf",
       "type": "people",
       "seconds": 1.5,
-      "narration": "Kesian jugak dekat staf Bank Islam ni. Orang lain cuti, diorang kena datang kerja untuk *tolong pelanggan* dia.",
+      "narration": "Kesian jugak dekat staf diorang. Orang lain cuti, diorang kena *masuk kerja.*",
       "transition": "zum",
       "title": "Orang lain cuti. *Mereka bekerja.*",
       "sign": "KAUNTER PERTANYAAN",
@@ -786,18 +800,18 @@
       "captions": [
         {
           "from": 0.0,
-          "to": 2.66,
-          "text": "Kesian jugak dekat staf Bank Islam ni."
+          "to": 1.62,
+          "text": "Kesian jugak dekat staf diorang."
         },
         {
-          "from": 2.66,
-          "to": 4.74,
-          "text": "Orang lain cuti, diorang kena datang kerja"
+          "from": 1.62,
+          "to": 2.6,
+          "text": "Orang lain cuti,"
         },
         {
-          "from": 4.74,
-          "to": 6.25,
-          "text": "untuk *tolong pelanggan* dia."
+          "from": 2.6,
+          "to": 3.92,
+          "text": "diorang kena *masuk kerja.*"
         }
       ],
       "voice": "suara/ai-bank/staf.m4a"
@@ -806,7 +820,7 @@
       "id": "jaga",
       "type": "safety",
       "seconds": 1.5,
-      "narration": "Tak salah pun nak komplen, cuma dalam keadaan sekarang kena *lebih hati-hati* dan jangan mudah panik. Itu je lah nak beritahu. Sekian.",
+      "narration": "Nak komplen tu boleh, tak salah pun. Cuma sekarang ni, *hati-hati sikit,* dan jangan cepat panik. Itu je nak pesan.",
       "transition": "kertas",
       "title": "Berhati-hati, *jangan panik*",
       "tips": [
@@ -816,11 +830,11 @@
         },
         {
           "text": "Gunakan *saluran rasmi* bank",
-          "cue": "dalam keadaan"
+          "cue": "Cuma sekarang"
         },
         {
           "text": "Mangsa scam? Hubungi *NSRC 997*",
-          "cue": "lebih hati-hati"
+          "cue": "jangan cepat"
         }
       ],
       "source": {
@@ -830,24 +844,24 @@
       "tigaD": true,
       "captions": [
         {
-          "from": 0.0,
-          "to": 1.48,
-          "text": "Tak salah pun nak komplen,"
+          "from": 0.12,
+          "to": 2.28,
+          "text": "Nak komplen tu boleh, tak salah pun."
         },
         {
-          "from": 1.48,
-          "to": 3.02,
-          "text": "cuma dalam keadaan sekarang"
+          "from": 2.28,
+          "to": 4.04,
+          "text": "Cuma sekarang ni, *hati-hati sikit,*"
         },
         {
-          "from": 3.02,
-          "to": 5.48,
-          "text": "kena *lebih hati-hati* dan jangan mudah panik."
+          "from": 4.04,
+          "to": 5.28,
+          "text": "dan jangan cepat panik."
         },
         {
-          "from": 5.48,
-          "to": 7.77,
-          "text": "Itu je lah nak beritahu. Sekian."
+          "from": 5.28,
+          "to": 6.39,
+          "text": "Itu je nak pesan."
         }
       ],
       "voice": "suara/ai-bank/jaga.m4a"

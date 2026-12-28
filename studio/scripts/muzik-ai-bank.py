@@ -1,10 +1,15 @@
 """Skor asal untuk ai-bank, disintesis sepenuhnya di sini (tiada sampel luar).
-Guna: python3 scripts/muzik-ai-bank.py keluar.wav   (perlu numpy)
-96 BPM: satu bar = 2.5 saat, 46 bar = 115 saat."""
+Guna: python3 scripts/muzik-ai-bank.py keluar.wav babak.txt   (perlu numpy)
+babak.txt: satu baris setiap babak, "id bingkai_mula bingkai_panjang".
+Sekitar 96 BPM; tempo dilaras supaya bilangan bar tepat dengan panjang video."""
 import sys, wave
 import numpy as np
 
-SR = 48000; BEAT = .625; BAR = 2.5; BARS = 46
+L_ = [l.split() for l in open(sys.argv[2])]
+AT = {k: int(a) / 30 for k, a, _ in L_}
+TOTAL = (int(L_[-1][1]) + int(L_[-1][2])) / 30
+SR = 48000; BARS = round(TOTAL / 2.5); BAR = TOTAL / BARS; BEAT = BAR / 4
+bar = lambda k: round(AT[k] / BAR)
 N = int((BAR * BARS + .2) * SR)
 rng = np.random.default_rng(7)
 dry = np.zeros((N, 2)); wet = np.zeros((N, 2))
@@ -76,48 +81,52 @@ def groove(b, ch, lvl, arp=True):
     if lvl >= 2:
         for k in (1, 3): put(clap(), s + k * BEAT, .16, 0, .5)
 
-# 0–2 pembuka TV: dengung dan detik jam
-put(pad([38, 50, 57], 5, 700, .2), 0, .34, 0, .3)
-for k in range(16): put(pluck(74 if k % 2 else 69, .25, 3), k * BEAT / 2, .1 + .008 * k, .5 if k % 2 else -.5, .4)
-for x in (0, 1.35, 2.75): put(boom(), x, .6, 0, .3)
-for k in range(8): put(bass(38), k * BEAT, .3)
-put(riser(1.8), 3.2, .22, 0, .3)
-# 2–4 ceria
-for b, ch in ((2, F), (3, C)):
-    s = b * BAR; hi = [ch[2], ch[3], ch[2] + 12, ch[3]]
+T = AT['seronok']
+# pembuka TV: dengung dan detik jam
+put(pad([38, 50, 57], T, 700, .2), 0, .34, 0, .3)
+for k in range(int(T / BEAT * 2)): put(pluck(74 if k % 2 else 69, .25, 3), k * BEAT / 2, .1 + .008 * k, .5 if k % 2 else -.5, .4)
+for x in (0, T * .62 / 3, T * 1.24 / 3): put(boom(), x, .6, 0, .3)
+for k in range(int(T / BEAT)): put(bass(38), k * BEAT, .3)
+put(riser(1.8), T - 1.8, .22, 0, .3)
+# ceria
+H = AT['hacker']; nb = max(1, round((H - T) / BAR))
+for b, ch in enumerate([F, C, Dm, C][:nb]):
+    s = T + b * BAR; hi = [ch[2], ch[3], ch[2] + 12, ch[3]]
     for k, n in ((0, 0), (1.5, 1), (2, 2), (3, 1), (3.5, 3)): put(pluck(hi[n] + 12, .5, 3), s + k * BEAT, .24, .3 - n * .2, .4)
     for k in (0, 1, 2, 3): put(bass(ch[0] - (12 if ch[0] > 45 else 0), .25), s + k * BEAT, .28)
     for k in range(8): put(hat(), s + k * BEAT / 2, .1 if k % 2 else .05, .25)
     for k in (1, 3): put(clap(), s + k * BEAT, .12, 0, .4)
 # "Hacker pun": rentak terhenti
-put(boom(), 10.33, .85, 0, .4); put(pad([38, 45, 51], 2.3, 600, .1), 10.33, .3, 0, .4)
-# 5–29 siasatan
+put(boom(), H, .85, 0, .4); put(pad([38, 45, 51], AT['korea'] - H, 600, .1), H, .3, 0, .4)
+K, D, G, Z = bar('korea'), bar('dunia'), bar('bnm'), bar('beza')
+# siasatan
 prog = [Dm, Dm, Bb, A, Dm, Gm, Bb, A]
-for b in range(5, 29):
-    ch = prog[(b - 5) % 8]; lvl = 0 if b < 9 else 1 if b < 21 else 2
+for b in range(K, G):
+    ch = prog[(b - K) % 8]; lvl = 0 if b < bar('data') else 1 if b < D else 2
     groove(b, ch, lvl)
-    put(pad(ch[1:], BAR, 900 if b < 21 else 1500), b * BAR, .1 if b < 21 else .15, 0, .4)
-for x in (26.8, 50.3, 52.17, 63.2): put(boom(), x, .5, 0, .3)
-for e in (40.0, 52.17): put(riser(2), e - 2, .12, 0, .3)
-# 29–31 BNM: nipis
-for b, ch in ((29, Gm), (30, A)):
+    put(pad(ch[1:], BAR, 900 if b < D else 1500), b * BAR, .1 if b < D else .15, 0, .4)
+for x in (AT['data'], AT['dunia'], AT['tajuk']): put(boom(), x, .5, 0, .3)
+for e in (AT['ecb'], AT['dunia']): put(riser(2), e - 2, .12, 0, .3)
+# BNM: nipis
+for b in range(G, Z):
+    ch = A if b == Z - 1 else Gm
     put(pad(ch, BAR, 900), b * BAR, .18, 0, .4)
     for k in range(4): put(bass(ch[0] - (12 if ch[0] > 45 else 0)), b * BAR + k * BEAT, .24)
     for k in range(8): put(hat(), b * BAR + k * BEAT / 2, .05, .25)
-# 31–43 tenang dan berharap
+# tenang dan berharap
 hope = [F, C, Dm, Bb]
-for b in range(31, 43):
-    ch = hope[(b - 31) % 4]; s = b * BAR
+for b in range(Z, BARS - 3):
+    ch = hope[(b - Z) % 4]; s = b * BAR
     put(pad(ch, BAR, 1100, .6), s, .15, 0, .5)
     for k, n in enumerate((1, 2, 3, 2)): put(keys(ch[n] + (12 if k == 2 else 0), 1.8), s + k * BEAT, .17, (-.3, .1, .35, 0)[k], .5)
-    if b < 40:
+    if b < bar('staf'):
         for k in (0, 2): put(kick(), s + k * BEAT, .3)
         for k in range(8): put(hat(), s + k * BEAT / 2, .05 if k % 2 else .025, .25)
     put(bass(ch[0] - (12 if ch[0] > 45 else 0), .55), s, .28)
-# 43–46 penutup di F
-for b, ch in ((43, Bb), (44, C), (45, F)):
+# penutup di F
+for b, ch in ((BARS - 3, Bb), (BARS - 2, C), (BARS - 1, F)):
     s = b * BAR; put(pad(ch, BAR, 1200, .4), s, .17, 0, .6)
-    for k, n in enumerate((1, 2, 3)): put(keys(ch[n] + 12, 2.4), s + k * (.09 if b == 45 else BEAT), .18, (-.3, 0, .3)[k], .6)
+    for k, n in enumerate((1, 2, 3)): put(keys(ch[n] + 12, 2.4), s + k * (.09 if b == BARS - 1 else BEAT), .18, (-.3, 0, .3)[k], .6)
     put(bass(ch[0] - (12 if ch[0] > 45 else 0), .9), s, .3)
 
 # gema ringkas melalui konvolusi

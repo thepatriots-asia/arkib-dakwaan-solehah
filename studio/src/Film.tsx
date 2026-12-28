@@ -86,7 +86,8 @@ export const Film: React.FC<FilmProps> = ({projectId, slots = [], cues = [], gui
           </Sequence>
         ) : null;
       })}
-      <Subtitles cues={cues} />
+      {/* Pembuka TV: tajuk besar sudah memaparkan ayat yang disebut. */}
+      <Subtitles cues={cues.filter((c) => !project.scenes.some((x, i) => x.type === 'tv' && c.from >= slots[i]!.start && c.from < slots[i]!.start + slots[i]!.frames))} />
       {project.voiceover ? <Audio src={asset(project.voiceover)} /> : null}
       {project.scenes.map((s, i) =>
         s.voice ? (
